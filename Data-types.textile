@@ -1,5 +1,7 @@
 Data typing is one of the things that keep hanging up smooth data manipulation from the binary out of the instrument to a polished CF file suitable for modeler use.  
 
+Pardon the formatting here... just don't have time to grapple with all the different flavors of "markdown"
+
 ### Python typecodes:
 
 In python we have:
@@ -43,6 +45,7 @@ The atomic external types supported by the netCDF interface are:
     NC_DOUBLE 64-bit floating point API# 6
     NC_STRING variable length character string * API# 12
 
+
 Remarks
     {* These types are available only for CDF5 (NC_CDF5) and netCDF-4 format (NC_NETCDF4) files. All the unsigned ints (except NC_CHAR), the 64-bit ints, and string type are for CDF5 or netCDF-4 files only.}
 
@@ -51,16 +54,16 @@ The following table gives the correspondence between netCDF data types and C and
 
 garbled until I figure out markup on github for tables
 
-> netCDF/  |        C           |                FORTRAN               |
-> CDL Data |  Data      API     |         Data                  API    |
->  Type    |  Type    Mnemonic  |         Type                Mnemonic |Bits | API #
-> ---------|--------------------|--------------------------------------|----
-> byte     | char     NC_BYTE   | BYTE, LOGICAL*1 (INTEGER)   NCBYTE   |  8 | 1
-> char     | char     NC_CHAR   | CHARACTER                   NCCHAR   |  8 |  2
-> short    | short    NC_SHORT  | INTEGER*2 (INTEGER)         NCSHORT  | 16 |  3
-> long     | nclong   NC_LONG   | INTEGER*4 (INTEGER)         NCLONG   | 32 | 4 
-> float    | float    NC_FLOAT  | REAL*4 (REAL)               NCFLOAT  | 32 |  5
-> double   | double   NC_DOUBLE | REAL*8 (DOUBLEPRECISION)    NCDOUBLE | 64 |  6
+| netCDF/  |        C           |                FORTRAN               |    |    |
+| CDL Data |  Data      API     |         Data                  API    |    |    |
+|  Type    |  Type    Mnemonic  |         Type                Mnemonic |Bits | API #|
+| ---------|--------------------|--------------------------------------|----|-----|
+| byte     | char     NC_BYTE   | BYTE, LOGICAL*1 (INTEGER)   NCBYTE   |  8 | 1 |
+| char     | char     NC_CHAR   | CHARACTER                   NCCHAR   |  8 |  2 |
+| short    | short    NC_SHORT  | INTEGER*2 (INTEGER)         NCSHORT  | 16 |  3 |
+| long     | nclong   NC_LONG   | INTEGER*4 (INTEGER)         NCLONG   | 32 | 4 |
+| float    | float    NC_FLOAT  | REAL*4 (REAL)               NCFLOAT  | 32 |  5 |
+| double   | double   NC_DOUBLE | REAL*8 (DOUBLEPRECISION)    NCDOUBLE | 64 |  6 |
 
 ### MATLAB data type conversion functions
 And data type definitions
