@@ -1,9 +1,0 @@
-** Keeping these straight has been a bear
-
-| __operation__ | __netCDF4__ | __xarray__ |
-|-------------|------------|------------|
-| open a file         | df= nc.Dataset(filename,format="NETCDF4")    | ds = xr.open_dataset(filename)      |
-
-
-
-Note to self - used Org-mode to make tables on this wiki
