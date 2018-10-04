@@ -69,6 +69,12 @@ Finally -- python!
 Even though I had been to some boot camps and read some books, I found this course worth the time:  https://www.udemy.com/complete-python-bootcamp/learn/v4/overview
 I took a week of focused work to listen to the videos and do the exercises.
 
+== Windows idiosyncrasies ==
+
+I live in the Windows environment.  There are many things I like about Windows.  This is not one of them.  Python can't handle windows paths, yes you always need `\\` and it's a pain.  '\' is the control character sequence for strings in python and python will always interpret a single '\' in a string as such and will treat the following character as "special".  Not even the pathlib module will solve this problem, especially if you have directories or file names that begin with a number.  For instance in this example where a data mooring number is interpreted as hex:
+Given: inpath = Path("E:\data\Sandwich\10811_V20784\processed201809scaled")
+Get:  OSError: [Errno 22] Invalid argument: b'E:\\data\\Sandwich\x08811_V20784\\processed201809scaled'
+
 There.  Those are the basic tools.  Now go play... 
 
 So you are coding now... and it's time to update, how do you do that?
@@ -84,13 +90,22 @@ Here's how I like to update my conda installation.  Open you anaconda prompt, an
 
 = Advanced Python Tools and Topics =
 
+== xarray ==
+
+Xarray is powerful.  It can average 3 million samples of data in less than 3 minutes without iteration.  It expects well mannered data though.  This is where I have had trouble.  Take the time to understand python before you prepare data for it.  Most of the online tutorials are using data that is already clean and well mannered, so if you are using raw data you are preparing from scratch, you need to be patient.  Some good tutorials are:
+* https://ueapy.github.io/introduction-to-xarray.html
+* http://pure.iiasa.ac.at/id/eprint/14952/1/xarray-tutorial-egu2017-answers.pdf
+* https://rabernat.github.io/research_computing/xarray.html
+
+The syntax varies between the netCDF4, xarray and other packages: (`nc['varname'][:] != ds.val.values` and don't forget it!)
+
+
 Things to fill in:
-* python can't handle windows paths, yes you always need `\\` and it's a pain
 * spyder and IDE
 * examples of list comprehensions
 * packages
-* netcdf, xarray, dask and Marinna's syntax confusion (`nc['varname'][:] ~ ds.val.values` and don't forget it!)
 * visualizations
+
 
 back to Python Topic page https://cmgsoft.repositoryhosting.com/trac/cmgsoft_m-cmg/wiki/python_topics
 
