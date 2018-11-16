@@ -71,7 +71,7 @@ Finally -- python!
 Even though I had been to some boot camps and read some books, I found this course worth the time:  https://www.udemy.com/complete-python-bootcamp/learn/v4/overview
 I took a week of focused work to listen to the videos and do the exercises.
 
-== Windows idiosyncrasies ==
+=== Windows idiosyncrasies ===
 
 I live in the Windows environment.  There are many things I like about Windows.  This is not one of them.  Python can't handle windows paths, yes you always need `\\` and it's a pain.  '\' is the control character sequence for strings in python and python will always interpret a single '\' in a string as such and will treat the following character as "special".  Not even the pathlib module will solve this problem, especially if you have directories or file names that begin with a number.  For instance in this example where a data mooring number is interpreted as hex:
 Given: inpath = Path("E:\data\Sandwich\10811_V20784\processed201809scaled")
@@ -79,7 +79,10 @@ Get:  OSError: [Errno 22] Invalid argument: b'E:\\data\\Sandwich\x08811_V20784\\
 
 There.  Those are the basic tools.  Now go play... 
 
-== Debugging ==
+=== Importing ===
+If, by now, you are wanting to play with USGS Coastal and Marine data using the new STGlib (https://github.com/dnowacki-usgs/stglib) the I recommend you learn more sophisticated importing:  https://realpython.com/absolute-vs-relative-python-imports/
+
+=== Debugging ===
 So you have written code in Jupyter Notebooks and maybe even run something from the Anaconda prompt.  And it didn't work.  And you are using debugging techniques on the command line.  How frustrating is that?  Wish you had that nice IDE environment MATLAB provides?  Well you can.
 
 Time for spyder.  It's already installed in the IOOS distribution of Anaconda.
@@ -121,7 +124,7 @@ If you have programmed in some other language that has a scan-something to go wi
 Python is object oriented.  That does not mean that if something is said to inherit from a parent class that it will inherit all the methods from that class.  Once again with python - do not assume.
 
 === scope ===
-This is a cool thing - get a dictionary of what is local and global in scope by using global() and local()
+This is a cool thing - get a dictionary of what is local and global in scope by using global() and local() and watch out, I have had an occasion where something out of a method's scope - was altered by the method, simply by how I defined the function.
 
 Things to fill in:
 * examples of list comprehensions
