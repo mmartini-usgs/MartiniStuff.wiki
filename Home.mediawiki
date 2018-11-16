@@ -120,6 +120,9 @@ If you have programmed in some other language that has a scan-something to go wi
 
 Python is object oriented.  That does not mean that if something is said to inherit from a parent class that it will inherit all the methods from that class.  Once again with python - do not assume.
 
+=== scope ===
+This is a cool thing - get a dictionary of what is local and global in scope by using global() and local()
+
 Things to fill in:
 * examples of list comprehensions
 * packages
