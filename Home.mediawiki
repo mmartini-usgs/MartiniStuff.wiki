@@ -77,8 +77,6 @@ I live in the Windows environment.  There are many things I like about Windows. 
 Given: inpath = Path("E:\data\Sandwich\10811_V20784\processed201809scaled")
 Get:  OSError: [Errno 22] Invalid argument: b'E:\\data\\Sandwich\x08811_V20784\\processed201809scaled'
 
-There.  Those are the basic tools.  Now go play... 
-
 === Importing ===
 If, by now, you are wanting to play with USGS Coastal and Marine data using the new STGlib (https://github.com/dnowacki-usgs/stglib) the I recommend you learn more sophisticated importing:  https://realpython.com/absolute-vs-relative-python-imports/
 
@@ -87,6 +85,8 @@ So you have written code in Jupyter Notebooks and maybe even run something from 
 
 Time for spyder.  It's already installed in the IOOS distribution of Anaconda.
 
+
+There.  Those are the basic tools.  Now go play... 
 
 == Miniconda Maintenance ==
 
