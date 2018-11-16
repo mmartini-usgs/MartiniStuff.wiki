@@ -77,9 +77,15 @@ Get:  OSError: [Errno 22] Invalid argument: b'E:\\data\\Sandwich\x08811_V20784\\
 
 There.  Those are the basic tools.  Now go play... 
 
-So you are coding now... and it's time to update, how do you do that?
+== Debugging ==
+So you have written code in Jupyter Notebooks and maybe even run something from the Anaconda prompt.  And it didn't work.  And you are using debugging techniques on the command line.  How frustrating is that?  Wish you had that nice IDE environment MATLAB provides?  Well you can.
+
+Time for spyder.  It's already installed in the IOOS distribution of Anaconda.
+
 
 == Miniconda Maintenance ==
+
+So you are coding now... and it's time to update, how do you do that?
 
 Here's how I like to update my conda installation.  Open you anaconda prompt, and do these in the order in which they are listed:
 1. `conda update -n root conda`  to update conda itself
