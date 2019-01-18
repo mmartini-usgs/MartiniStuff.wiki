@@ -25,7 +25,14 @@ Next, learn the ins and outs of Jupyter-Notebook.
 
 == Jupyter Notebook ==
 
-(need a good link here)
+Jupyter should be installed as part of your Anaconda installation you did in the first part of this page.
+Here is the documentation.  There are some handy capabilities for beginners, such as "tab complete" which will list all the methods of an object (myobject.<tab>) and "shift tab" to get documentation on a method (myobject.themethod(<shift-tab> )
+
+https://jupyter-notebook.readthedocs.io/en/stable/
+
+Introductory stuff:
+https://jupyter-notebook.readthedocs.io/en/stable/notebook.html
+
 Windows folks, we are sorry, Jupyter is incapable of seeing directories above its startup or on other drives.  So learn where your config file is and choose a starting place.  If you aren't sure in which directory to find your jupyter_notebook_config.py file, you can type `jupyter --config-dir` and if you don't find the file there, you can create it by typing
 `jupyter notebook --generate-config`.
 
