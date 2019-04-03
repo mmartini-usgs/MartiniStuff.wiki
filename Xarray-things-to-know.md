@@ -1,3 +1,15 @@
+Here I collect some of the idiosyncrasies to know about using xarray
+
+The syntax varies between the netCDF4, xarray and other packages: (`nc['varname'][:] != ds.val.values` and don't forget it!)
+
+### EPIC time
+Most of our data still follow PMEL EPIC conventions (and we do convert to CF, that is another topic).  These data have time as time (Julian day) and time2 (milliseconds from the start of the day).  Xarray does not like this and you need to open the dataset as decode_times = False.  Then read time and time2 and convert to CF.  In stglib (https://github.com/dnowacki-usgs/stglib) there is epic_to_cf_time and epic_to_datetime to help with these time issues.
+
+### 2D time  
+A lot of our data has time as 2D because we have burst data and need explicit time stamps for each sample in a burst, we cannot assume the instrument was infallible.  Indeed, we have data with gaps, and need to know where in time these gaps are.  This is a problem for xarray, as it does not allow time to have two dimensions.  If you want to work with this data in python, open it as a netCDF4 dataset.  Stay tuned.
+
+### Encoding for netCDF4 files 
+
 Update: I learned more about encoding and wrote this instead
 
 ```
