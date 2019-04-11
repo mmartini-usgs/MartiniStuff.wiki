@@ -18,6 +18,19 @@ pyversion
 Now we will sort of follow "Call User-Defined Python Module" help page.
 
 Make the little mymod.py file using your favorite text editor (the MATLAB editor is fine).<br>
+```
+# mymod.py
+"""Python module demonstrates passing MATLAB types to Python functions"""
+def search(words):
+    """Return list of words containing 'son'"""
+    newlist = [w for w in words if 'son' in w]
+    return newlist
+
+def theend(words):
+    """Append 'The End' to list of words"""
+    words.append('The End')
+    return words
+```
 Now tell MATLAB where to find your new .py file:
 ```insert(py.sys.path,int32(0),'the_path_to_py_file');```<br>
 or if your .py file is in the local directory, you could do:
