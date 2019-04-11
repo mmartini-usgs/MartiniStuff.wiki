@@ -115,6 +115,32 @@ Here's how I like to update my conda installation.  Open you anaconda prompt, an
 
 = Advanced Python Tools and Topics =
 
+== Paths in Windows ==
+
+This is a pain, especially if you have files that start with digits.  Here is a trick:
+
+```
+import os
+winpath = "E:\data\Matanzas\11109_Vec5086Blue"
+print(winpath)
+# using raw strings is key
+rwinpath = r"E:\data\Matanzas\11109_Vec5086Blue"
+print(rwinpath)
+# output will be
+# E:\data\MatanzasI09_Vec5086Blue
+# E:\data\Matanzas\11109_Vec5086Blue
+```
+See the difference?<br>
+Now replace will work:
+```
+print(winpath.replace(os.path.sep, '/'))
+print(rwinpath.replace(os.path.sep, '/'))
+# the output will be
+E:/data/MatanzasI09_Vec5086Blue
+E:/data/Matanzas/11109_Vec5086Blue
+```
+see the difference?
+
 == xarray ==
 
 Xarray is powerful.  It can average 3 million samples of data in less than 3 minutes without iteration.  It expects well mannered data though.  This is where I have had trouble.  Take the time to understand python before you prepare data for it.  Most of the online tutorials are using data that is already clean and well mannered, so if you are using raw data you are preparing from scratch, you need to be patient.  Some good tutorials are:
