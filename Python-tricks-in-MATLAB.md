@@ -1,4 +1,4 @@
-= Calling python from MATLAB = 
+# Calling python from MATLAB 
 
 Why?  Because we have a ton of old code in MATLAB and who has the time to rewrite all that?
 We are writing new things in python.  And I want to see if python really is the Swiss Army Knife everyone says it is.  And by the way, this is all from the Windows perspective.  So don't give me guff about windows or MATLAB please.
