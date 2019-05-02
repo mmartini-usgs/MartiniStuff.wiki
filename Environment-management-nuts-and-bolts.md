@@ -1,3 +1,15 @@
+When you install the IOOS environment from the environment.yml file, it take the packages listed in that file and gets them from conda's pre-tested library of sources.  But what if you have a local package you want to add to your environment, like stglib?  First, you need to have pip installed, which is probably not listed as part of conda, since conda does it's own installation.  You need to clone the package from github, install pip, go to where the package is on your hard drive, and execute pip install your-package.  Or, you can add it to the bottom of your environment.yml file like this:
+
+```
+  # this line installs pip
+  - pip
+  # this line uses pip to install things not accessible by conda
+  - pip:
+    # need to previosly clone stglib from github
+    # stglib is at https://github.com/dnowacki-usgs/stglib.git
+    - C:/projects/python/stglib    
+```
+
 Here's a little explanation from RealPython that shows what's going on when you activate and deactivate
 ```
 # Virtual Environments ("virtualenvs") keep
