@@ -166,11 +166,25 @@ Python is object oriented.  That does not mean that if something is said to inhe
 === scope ===
 This is a cool thing - get a dictionary of what is local and global in scope by using global() and local() and watch out, I have had an occasion where something out of a method's scope - was altered by the method, simply by how I defined the function.
 
+=== packages not part of anaconda ===
+
+Such as stglib.  Here you will have to install pip and use it to add stglib to an activated environment.  Ideally, you will cone your shiny, new and perfect IOOS environment before doing this.  The process goes something like this, warning - my syntax is not exact:
+```
+conda create --name myIOOS --clone IOOS
+activate myIOOS
+conda install pip
+cd directory_to_put_stglib
+git clone stgliburl
+cd directory_of_stglib
+pip install -e . --no-deps
+```
+Or, you can add stglib to the bottom of your environment.yml file - see environment nuts and bolts in this wiki.
+
+
 Things to fill in:
 * examples of list comprehensions
 * packages
 * visualizations
-
 
 back to Python Topic page https://cmgsoft.repositoryhosting.com/trac/cmgsoft_m-cmg/wiki/python_topics
 
