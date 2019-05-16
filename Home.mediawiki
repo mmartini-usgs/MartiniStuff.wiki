@@ -85,12 +85,6 @@ Finally -- python!
 Even though I had been to some boot camps and read some books, I found this course worth the time:  https://www.udemy.com/complete-python-bootcamp/learn/v4/overview
 I took a week of focused work to listen to the videos and do the exercises.
 
-=== Windows idiosyncrasies ===
-
-I live in the Windows environment.  There are many things I like about Windows.  This is not one of them.  Python can't handle windows paths, yes you always need `\\` and it's a pain.  '\' is the control character sequence for strings in python and python will always interpret a single '\' in a string as such and will treat the following character as "special".  Not even the pathlib module will solve this problem, especially if you have directories or file names that begin with a number.  For instance in this example where a data mooring number is interpreted as hex:
-Given: inpath = Path("E:\data\Sandwich\10811_V20784\processed201809scaled")
-Get:  OSError: [Errno 22] Invalid argument: b'E:\\data\\Sandwich\x08811_V20784\\processed201809scaled'
-
 === Importing ===
 If, by now, you are wanting to play with USGS Coastal and Marine data using the new STGlib (https://github.com/dnowacki-usgs/stglib) the I recommend you learn more sophisticated importing:  https://realpython.com/absolute-vs-relative-python-imports/
 
@@ -117,6 +111,15 @@ Here's how I like to update my conda installation.  Open you anaconda prompt, an
 
 == Paths in Windows ==
 
+I live in the Windows environment.  There are many things I like about Windows.  This is not one of them.  Python can't handle windows paths, yes you always need `\\` and it's a pain.  '\' is the control character sequence for strings in python and python will always interpret a single '\' in a string as such and will treat the following character as "special".  Not even the pathlib module will solve this problem, especially if you have directories or file names that begin with a number.  For instance in this example where a data mooring number is interpreted as hex:<br>
+Given: 
+```
+inpath = Path("E:\data\Sandwich\10811_V20784\processed201809scaled")
+```
+Get:  
+```
+OSError: [Errno 22] Invalid argument: b'E:\\data\\Sandwich\x08811_V20784\\processed201809scaled'
+```
 This is a pain, especially if you have files that start with digits.  Here is a trick:
 
 ```
