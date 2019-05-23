@@ -78,6 +78,8 @@ If you have been using commits in SVN as a means to back up your work off your l
 So you have git.  Let's get some code... and set up a place to stash your own creations.  Get yourself an account at Github:  https://github.com/
 USGS folks, we have a naming convention going over on github, your first initial+last name+dash+usgs.  For example, this account:  https://github.com/rsignell-usgs.  See if you can match that avatar pic for coolness.
 
+Github can't handle large files.  Frequently we need large data files to test our code.  So keep this in mind, you may need Git Large File Storage.  Follow the instructions here:  https://git-lfs.github.com/
+
 Finally -- python!
 
 == Learning python ==
