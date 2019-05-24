@@ -3,6 +3,8 @@ Some reminders on how to use git lfs
 Installs easily following these instructions:
 https://git-lfs.github.com/
 
+It will handle files up to 2GB in size.  It stores the files somewhere other than the standard gitub and leaves pointers on github to those files.
+
 I set up my data and demos in a separate directory at the top level of the project.
 My first mistake - and this works, was to have git lfs point to the entire /data directory.  It did so dutifully, and when I went on my project page on github, for each file one can only see "stored with git lfs".  My README.md file for the demo wasn't read - instead the readme area said "stored with git lfs"
 
