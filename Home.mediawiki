@@ -46,6 +46,8 @@ For Jupyter you will also want these extensions:
 `conda install  jupyter_contrib_nbextensions`
 And in a Jupyter-notebook under Edit -> nbextensions config you will want to install the gist extension
 
+You should use "quit" to exit Jupyter Notebook from your browser, or it will leave kernels running.
+
 See this for more info:
 http://jupyter-notebook.readthedocs.io/en/latest/config.html
 
