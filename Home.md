@@ -1,5 +1,5 @@
 
-= Start Here to learn Python =
+# Start Here to learn Python
 
 Or what Marinna learned the super hard way.  Especially if you are already an experienced programmer.  On this page is what the cool kids may forget to tell you.  You need a foundation of tools that are the environment in which you will use python, in order to learn python quickly.  Sure, you can install just any old python and massage some ASCII files, make some matplotlib plots.  We (and you) will want to do more than that - much more, once you catch the python bug.
 
@@ -8,7 +8,7 @@ http://ioos.github.io/notebooks_demos/other_resources/
 
 But don't start learning python yet!! First, learn about environments.
 
-== Environments in Python ==
+## Environments in Python 
 
 We like this: [https://medium.freecodecamp.org/why-you-need-python-environments-and-how-to-manage-them-with-conda-85f155f4353c].  
 
@@ -23,7 +23,7 @@ Here's what's going on under the hood:  https://github.com/mmartini-usgs/Martini
 
 Next, learn the ins and outs of Jupyter-Notebook.
 
-== Jupyter Notebook ==
+## Jupyter Notebook 
 
 Jupyter should be installed as part of your Anaconda installation you did in the first part of this page.
 Here is the documentation.  There are some handy capabilities for beginners, such as "tab complete" which will list all the methods of an object (myobject.<tab>) and "shift tab" to get documentation on a method (myobject.themethod(<shift-tab> )
@@ -56,27 +56,33 @@ Need a learning Jupyter link here
 Understand what a magic is.
 If you haven't worked in LINUX, learn about ls, and some other unix specific expressions that are handy for python
 
-== Anaconda Navigator ==
+## Anaconda Navigator 
 In a nutshell, don't use it.  My attempts to use its shiny Windows interface has ruined more anaconda environments and got me in heaps of trouble.  Fixing those is what taught me about environments, I don't recommend that learning path.  So if you are uncomfortable with Anaconda prompt command line stuff, practice until you are comfortable.  See Environments above.
 
 You are still not ready for python!
 
 Now, you have a chicken and egg problem.  You need git on your local machine to interact with github, and you need github to have something with which to use git.  So just do the next two steps together.
 
-== Git ==
+## Git 
 
 Git is essential to coding in modern world, especially in the science world.  It's another repository and code maintenance system.
 Here is where to get it:  https://git-scm.com/
 With Git comes Git bash, a LINUX bash shell, so now you have LINUX on your windows box, too!
 I work on windows, so I like Tortoise Git https://tortoisegit.org/ which has some very helpful explanations in its help files.  
 
-Learn git basics here: https://www.codecademy.com/learn/learn-git,  https://www.asmeurer.com/git-workflow/ and that page has a very important hint about how to set your fork up so that it is easy for you to know it is yours.
+Learn git basics here: 
+- https://matthew-brett.github.io/curious-git/
+- https://docs.scipy.org/doc/numpy/dev/gitwash/development_setup.html
+- https://www.codecademy.com/learn/learn-git,  
+- https://www.asmeurer.com/git-workflow/ and that page has a very important hint about how to set your fork up so that it is easy for you to know it is yours.
 
 If you are coming from SVN to git, things are a little different.  In SVN we used to commit changes early and often to the server, with git you do not want to push every small change.  You commit locally, then push a group of changes less often.  If you have created a fork, you will not be able to merge pull requests if you do not have write permission in the repository to which you want to merge your changes on your fork.  This will make it easier for any pull requests to be evaluated later.  Further explanation about this can be found here:  https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History and here:  https://help.github.com/en/articles/about-pull-request-merges
 
 If you have been using commits in SVN as a means to back up your work off your local computer, you will now need to find another strategy to accomplish that goal, for all git commits are contained on your local machine.  That is good for the repository, I suppose, but not good if your hard drive suddenly dies.
 
-== Github ==
+You will get yourself knotted up in git, and when you do, this will help:  https://ohshitgit.com/
+
+## Github 
 
 So you have git.  Let's get some code... and set up a place to stash your own creations.  Get yourself an account at Github:  https://github.com/
 USGS folks, we have a naming convention going over on github, your first initial+last name+dash+usgs.  For example, this account:  https://github.com/rsignell-usgs.  See if you can match that avatar pic for coolness.
@@ -85,15 +91,15 @@ Github can't handle large files.  See the sidebar on Git LFS (https://github.com
 
 Finally -- python!
 
-== Learning python ==
+## Learning python 
 
 Even though I had been to some boot camps and read some books, I found this course worth the time:  https://www.udemy.com/complete-python-bootcamp/learn/v4/overview
 I took a week of focused work to listen to the videos and do the exercises.
 
-=== Importing ===
+### Importing 
 If, by now, you are wanting to play with USGS Coastal and Marine data using the new STGlib (https://github.com/dnowacki-usgs/stglib) the I recommend you learn more sophisticated importing:  https://realpython.com/absolute-vs-relative-python-imports/
 
-=== Debugging ===
+### Debugging 
 So you have written code in Jupyter Notebooks and maybe even run something from the Anaconda prompt.  And it didn't work.  And you are using debugging techniques on the command line.  How frustrating is that?  Wish you had that nice IDE environment MATLAB provides?  Well you can.
 
 Time for spyder.  It's already installed in the IOOS distribution of Anaconda.
@@ -101,7 +107,7 @@ Time for spyder.  It's already installed in the IOOS distribution of Anaconda.
 
 There.  Those are the basic tools.  Now go play... 
 
-== Miniconda Maintenance ==
+## Miniconda Maintenance 
 
 So you are coding now... and it's time to update, how do you do that?
 
@@ -112,9 +118,9 @@ Here's how I like to update my conda installation.  Open you anaconda prompt, an
 4. ` conda update --all` to update packages in the IOOS environment
 5. repeat 3 and 4 for each environment you have.  Don't know what you have?  use `conda env list`
 
-= Advanced Python Tools and Topics =
+# Advanced Python Tools and Topics
 
-== Paths in Windows ==
+## Paths in Windows
 
 I live in the Windows environment.  There are many things I like about Windows.  This is not one of them.  Python can't handle windows paths, yes you always need `\\` and it's a pain.  '\' is the control character sequence for strings in python and python will always interpret a single '\' in a string as such and will treat the following character as "special".  Not even the pathlib module will solve this problem, especially if you have directories or file names that begin with a number.  For instance in this example where a data mooring number is interpreted as hex:<br>
 Given: 
@@ -149,7 +155,7 @@ E:/data/Matanzas/11109_Vec5086Blue
 ```
 see the difference?
 
-== xarray ==
+## xarray 
 
 Xarray is powerful.  It can average 3 million samples of data in less than 3 minutes without iteration.  It expects well mannered data though.  This is where I have had trouble.  Take the time to understand python before you prepare data for it.  Most of the online tutorials are using data that is already clean and well mannered, so if you are using raw data you are preparing from scratch, you need to be patient.  Some good tutorials are:
 * https://ueapy.github.io/introduction-to-xarray.html
@@ -158,23 +164,23 @@ Xarray is powerful.  It can average 3 million samples of data in less than 3 min
 
 Xarray has some idiosyncrasies to be aware of.  I discuss those here:  https://github.com/mmartini-usgs/MartiniStuff/wiki/Xarray-things-to-know
 
-== usage notes for experienced programmers ==
+## usage notes for experienced programmers 
 If you are coming out of MATLAB, C or some other language, be ready to try and forget some things you know.  I have gotten into more trouble making assumptions about python based on what I know about programming.
 
 Some examples:
 
-=== scanf ===
+### scanf 
 
 If you have programmed in some other language that has a scan-something to go with print-something, don't extrapolate this to python.  There's no scanf in python.  There are clever ways to do what scanf does, and no one got around to writing a scanf.  In fact, format strings are only a recent addition to python.  You do not want to know how much time I spent looking for a scanf method in python that does not exist.  So just let that one go.
 
-=== inheritance ===
+### inheritance 
 
 Python is object oriented.  That does not mean that if something is said to inherit from a parent class that it will inherit all the methods from that class.  Once again with python - do not assume.
 
-=== scope ===
+### scope 
 This is a cool thing - get a dictionary of what is local and global in scope by using global() and local() and watch out, I have had an occasion where something out of a method's scope - was altered by the method, simply by how I defined the function.
 
-=== packages not part of anaconda ===
+### packages not part of anaconda 
 
 Such as stglib.  Here you will have to install pip and use it to add stglib to an activated environment.  Ideally, you will cone your shiny, new and perfect IOOS environment before doing this.  The process goes something like this, warning - my syntax is not exact:
 ```
