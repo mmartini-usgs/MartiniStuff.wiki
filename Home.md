@@ -76,7 +76,9 @@ Learn git basics here:
 - https://www.codecademy.com/learn/learn-git,  
 - https://www.asmeurer.com/git-workflow/ and that page has a very important hint about how to set your fork up so that it is easy for you to know it is yours.
 
-If you are coming from SVN to git, things are a little different.  In SVN we used to commit changes early and often to the server, with git you do not want to push every small change.  You commit locally, then push a group of changes less often.  If you have created a fork, you will not be able to merge pull requests if you do not have write permission in the repository to which you want to merge your changes on your fork.  This will make it easier for any pull requests to be evaluated later.  Further explanation about this can be found here:  https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History and here:  https://help.github.com/en/articles/about-pull-request-merges
+Learn how to use branches in git.  A good example is here:  http://xarray.pydata.org/en/stable/contributing.html#creating-a-branch
+
+If you are coming from SVN to git, things are a little different.  In SVN we used to commit changes early and often to the server, with git you do not want to push every small change.  Branches help manage this.  You commit locally, then push a group of changes less often.  If you have created a fork, you will not be able to merge pull requests if you do not have write permission in the repository to which you want to merge your changes on your fork.  This will make it easier for any pull requests to be evaluated later.  Further explanation about this can be found here:  https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History and here:  https://help.github.com/en/articles/about-pull-request-merges
 
 If you have been using commits in SVN as a means to back up your work off your local computer, you will now need to find another strategy to accomplish that goal, for all git commits are contained on your local machine.  That is good for the repository, I suppose, but not good if your hard drive suddenly dies.
 
