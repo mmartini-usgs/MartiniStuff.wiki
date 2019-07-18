@@ -114,7 +114,7 @@ There.  Those are the basic tools.  Now go play...
 So you are coding now... and it's time to update, how do you do that?
 
 Here's how I like to update my conda installation.  Open you anaconda prompt, and do these in the order in which they are listed:
-1. `conda update -n root conda`  to update conda itself
+1. `conda update -n root`  to update conda itself
 2. `conda update --all` to update all root packages
 3. `activate IOOS` get into the IOOS environment
 4. ` conda update --all` to update packages in the IOOS environment
