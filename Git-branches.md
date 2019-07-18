@@ -25,3 +25,5 @@ Switched to branch 'add-tests1'
 * add-tests1
   master
 ```
+References:
+* https://nvie.com/posts/a-successful-git-branching-model/
