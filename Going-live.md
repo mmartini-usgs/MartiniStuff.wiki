@@ -6,3 +6,7 @@ First, organize the package correctly.
 This page is an easy to understand tutorial and what I am following:  
 https://packaging.python.org/tutorials/packaging-projects/ <br>
 For now, I have proceeded to the point where it says "Uploading the distribution archive"
+
+Before uploading, I need my testing modules and documentation to be in order.
+
+# code for testing
