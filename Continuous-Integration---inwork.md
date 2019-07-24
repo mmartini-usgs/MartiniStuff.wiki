@@ -1,2 +1,0 @@
-So you are cranking out code.  At some point, you will want to test it, and there are sophisticated tools for doing this.  Travis-CI is one.  Here's how to do it.
-1. link Travis-CI to your github account.
