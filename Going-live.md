@@ -3,5 +3,15 @@ So recently I was encouraged to put one of my packages on PyPI.  Very encouragin
 # setting up a package
 
 First, organize the package correctly.  
-This page is an easy to understand tutorial and what I am following:  
-https://packaging.python.org/tutorials/packaging-projects/ <br>
+Here is the tutorial I am following and some references that were helpful:  
+- https://packaging.python.org/tutorials/packaging-projects/ 
+- https://docs.python.org/3/tutorial/modules.html
+- https://timothybramlett.com/How_to_create_a_Python_Package_with___init__py.html
+Note that in the instructions, they call python3, where in my installation I call python.
+
+I succeeded in making my test distribution on the test.pypi.org site.  I was able to install it OK, version 0.0.0.  However when I went to import it in jupyter notebook, I got an error.  I had a typo in one of the sub-modules.  SO I fixed this as follows:
+- made edits to the __init__.py that were needed
+- changed the version number in setup.py to 0.0.1
+- made the new package, `python setup.py sdist bdist_wheel`, and a version 0.0.1 appears in my dist directory
+- uploaded it: `python -m twine upload --repository-url https://test.pypi.org/legacy dist/*` and a new version appears in my test account
+- Now I need to install it, and if simply installing ADCPy, pip tells me I already have ADCPy.  I could remove it, and instead I install the new version explicitly:  `python -m pip install --index-url https://test.pypi.org/simple/ --no-deps ADCPy==0.0.1`
