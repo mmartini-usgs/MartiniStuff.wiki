@@ -16,3 +16,6 @@ That did not remove the hooks from git, so no matter what I did - those files we
 `git lfs updated`
 
 With git lfs updating the hooks in git,I could finally add the data directory and all its sub directories back to git.  And this worked.  My code can be seen online at github and my README.md displays as it should.  
+
+Some handy commands to remember:
+- `git lfs ls-files` to list the files being tracked
