@@ -10,7 +10,7 @@ Here is the tutorial I am following and some references that were helpful:
 Note that in the instructions, they call python3, where in my installation I call python.
 
 I succeeded in making my test distribution on the test.pypi.org site.  I was able to install it OK, version 0.0.0.  However when I went to import it in jupyter notebook, I got an error.  I had a typo in one of the sub-modules.  SO I fixed this as follows:
-- made edits to the __init__.py that were needed
+- made edits to the `__init__.py` that were needed
 - changed the version number in setup.py to 0.0.1
 - made the new package, `python setup.py sdist bdist_wheel`, and a version 0.0.1 appears in my dist directory
 - uploaded it: `python -m twine upload --repository-url https://test.pypi.org/legacy dist/*` and a new version appears in my test account
