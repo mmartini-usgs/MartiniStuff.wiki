@@ -15,3 +15,4 @@ I succeeded in making my test distribution on the test.pypi.org site.  I was abl
 - made the new package, `python setup.py sdist bdist_wheel`, and a version 0.0.1 appears in my dist directory
 - uploaded it: `python -m twine upload --repository-url https://test.pypi.org/legacy dist/*` and a new version appears in my test account
 - Now I need to install it, and if simply installing ADCPy, pip tells me I already have ADCPy.  I could remove it, and instead I install the new version explicitly:  `python -m pip install --index-url https://test.pypi.org/simple/ --no-deps ADCPy==0.0.1`
+- I can see my uploaded builds here:  https://test.pypi.org/manage/project/adcpy/releases/
