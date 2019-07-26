@@ -3,7 +3,10 @@ Here are some notes on setting up Travis-CI with a package in preparation for su
 First, the package has to have tests.  For that I am using pytest on my own package.  My reference is <br>
 http://doc.pytest.org/en/latest/fixture.html
 
-I had set up an environment for making the package as I learned how to make a package live here:  https://github.com/mmartini-usgs/MartiniStuff/wiki/Going-live
+I had set up an environment for making the package as I learned how to make a package live here:  <br> 
+https://github.com/mmartini-usgs/MartiniStuff/wiki/Going-live <br>
+and I made a branch of my work explicitly to try out setting up packages <br>
+https://github.com/mmartini-usgs/MartiniStuff/wiki/Git-branches
 
 I got the tests working and running successfully at the command line in my Anaconda terminal.
 
@@ -17,4 +20,11 @@ My references include:
 * https://docs.travis-ci.com/user/tutorial/
 * https://stackoverflow.com/questions/35972415/python-import-fails-on-travisci-but-not-locally
 * https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/use-conda-with-travis-ci.html
+* https://docs.travis-ci.com/user/job-lifecycle/
 
+The workflow becomes:
+* edit the .travis.yml file and test code
+* git commit -a -m "message here"
+* git push origin the_branch_name
+
+That last line triggers the Travis-CI testing on the server, and you can go over to your Travis-CI account and watch it go live, see the errors and output.  It's super cool.
