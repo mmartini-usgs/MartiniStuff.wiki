@@ -16,11 +16,6 @@ For a simple tutorial for Travis-CI I am following <br>
 http://luisquintanilla.me/2018/02/18/testing-deploying-python-projects-travisci/ <br>
 I did not follow the above exactly - as rather than virtualenv we are using conda environments.  The concepts are the same.  
 
-My references include:
-* https://docs.travis-ci.com/user/tutorial/
-* https://stackoverflow.com/questions/35972415/python-import-fails-on-travisci-but-not-locally
-* https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/use-conda-with-travis-ci.html
-* https://docs.travis-ci.com/user/job-lifecycle/
 
 The workflow becomes:
 * edit the .travis.yml file and test code
@@ -28,3 +23,10 @@ The workflow becomes:
 * git push origin the_branch_name
 
 That last line triggers the Travis-CI testing on the server, and you can go over to your Travis-CI account and watch it go live, see the errors and output.  It's super cool.
+
+References:
+* https://docs.travis-ci.com/user/tutorial/
+* https://stackoverflow.com/questions/35972415/python-import-fails-on-travisci-but-not-locally
+* https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/use-conda-with-travis-ci.html
+* https://docs.travis-ci.com/user/job-lifecycle/
+* ocefpaf's pull request, thank you for getting me un-stuck: https://github.com/mmartini-usgs/ADCPy/pull/8
