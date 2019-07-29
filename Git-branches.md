@@ -1,4 +1,4 @@
-So this is a concept in git I found a little harder to grok than in SVN, for whatever reason.  I have put here a session where I created a branch, with the output, to remind myself of how the pointers are changed when one sets up a branch.  I like xarray's example here:  http://xarray.pydata.org/en/stable/contributing.html#creating-a-branch
+So this is a concept in git I found a little harder to grok than in SVN, for whatever reason.  I have put here a session where I created a branch worked with it, merged someone's pull request, with the output, to remind myself of how the pointers are changed when one works with branches.  
 
 Note to self - git checkout switches between branches.  Note how the asterisk changes below.  
 
@@ -31,7 +31,7 @@ So I've worked on my branch and I've made commits with
 git commit -a -m "the comment"
 git push origin the_branch_name
 ```
-And thus my local computer is always up to date because I did the work and pushed it to gethub.  Incidentally, origin is git's name for where the code was cloned from, branch master or whatever (https://www.git-tower.com/learn/git/glossary/origin)
+And thus my local computer is always up to date because I did the work and pushed it to gethub.  Incidentally, origin is git's name for where the code was cloned from, branch master or whatever.
 
 This can get pretty complicated with multiple branches.  To get the status of the branches, and what is linked to what: `git remote show origin`
 
@@ -82,4 +82,8 @@ Already up to date.
 ```
 
 References:
+* http://xarray.pydata.org/en/stable/contributing.html#creating-a-branch
 * https://nvie.com/posts/a-successful-git-branching-model/
+* https://stackoverflow.com/questions/9529497/what-is-origin-in-git
+* https://www.git-tower.com/learn/git/glossary/origin
+* https://stackoverflow.com/questions/1709177/git-pull-a-certain-branch-from-github
