@@ -1,6 +1,8 @@
 So this is a concept in git I found a little harder to grok than in SVN, for whatever reason.  I have put here a session where I created a branch worked with it, merged someone's pull request, with the output, to remind myself of how the pointers are changed when one works with branches.  
 
-Note to self - git checkout switches between branches.  Note how the asterisk changes below.  
+I also like this model of using branches to do development, and am trying out that concept:  https://nvie.com/posts/a-successful-git-branching-model/
+
+Here I make my new branch and switch to it.  Note how the asterisk changes below.  
 
 ```
 (base) C:\Users\mmartini>conda activate mmfavs
@@ -12,18 +14,18 @@ Note to self - git checkout switches between branches.  Note how the asterisk ch
 (mmfavs) c:\projects\python\ADCPy>git branch
 * master
 
-(mmfavs) c:\projects\python\ADCPy>git branch add-tests1
+(mmfavs) c:\projects\python\ADCPy>git branch package-prep
 
 (mmfavs) c:\projects\python\ADCPy>git branch
-  add-tests1
 * master
+  package-prep
 
-(mmfavs) c:\projects\python\ADCPy>git checkout add-tests1
-Switched to branch 'add-tests1'
+(mmfavs) c:\projects\python\ADCPy>git checkout package-prep
+Switched to branch 'package-prep'
 
 (mmfavs) c:\projects\python\ADCPy>git branch
-* add-tests1
   master
+* package-prep
 ```
 
 So I've worked on my branch and I've made commits with 
@@ -80,6 +82,90 @@ Already up to date.
     master       pushes to master       (up to date)
     package-prep pushes to package-prep (up to date)
 ```
+After updating the changes from the pull-request on my local machine, I added some more comments to the file and needed to update github with those changes.  So that was another round of commit-push like so:
+```
+(pkgADCPy) c:\projects\python\ADCPy\docs>git commit -a -m "add some notes to remember travis fine points"
+[package-prep b63fcde] add some notes to remember travis fine points
+ 1 file changed, 7 insertions(+)
+
+(pkgADCPy) c:\projects\python\ADCPy\docs>git push origin package-prep
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 620 bytes | 620.00 KiB/s, done.
+Total 3 (delta 2), reused 0 (delta 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/mmartini-usgs/ADCPy
+   8b2bf26..b63fcde  package-prep -> package-prep
+```
+finally, I'm satisfied, and want to merge back to the main work flow, e.g. master, and this is done from the perspective of the branch I am in.  In other words, one merges into the active branch.  So that needs to be master.
+```
+(pkgADCPy) c:\projects\python\ADCPy\docs>git remote show origin
+* remote origin
+  Fetch URL: https://github.com/mmartini-usgs/ADCPy
+  Push  URL: https://github.com/mmartini-usgs/ADCPy
+  HEAD branch: master
+  Remote branches:
+    add-docs     tracked
+    master       tracked
+    package-prep tracked
+  Local branches configured for 'git pull':
+    add-docs merges with remote add-docs
+    master   merges with remote master
+  Local refs configured for 'git push':
+    add-docs     pushes to add-docs     (up to date)
+    master       pushes to master       (up to date)
+    package-prep pushes to package-prep (up to date)
+
+(pkgADCPy) c:\projects\python\ADCPy\docs>git branch
+  add-docs
+  add-tests1
+  master
+* package-prep
+
+(pkgADCPy) c:\projects\python\ADCPy\docs>git checkout master
+Switched to branch 'master'
+Your branch is up to date with 'origin/master'.
+
+(pkgADCPy) c:\projects\python\ADCPy\docs>git branch
+  add-docs
+  add-tests1
+* master
+  package-prep
+```
+So I'm in the master branch, I will now merge the changes from my package-prep branch, here is what that looks like:
+```
+(pkgADCPy) c:\projects\python\ADCPy\docs>git merge package-prep
+Updating 6c25b7d..b63fcde
+Fast-forward
+ .travis.yml                          |  51 ++++++++++++
+ EPICstuff/ADCPcdf2ncEPIC.py          |   4 +-
+ EPICstuff/__init__.py                |   1 +
+ Nortekstuff/__init__.py              |   7 +-
+ TRDIstuff/TRDIpd0tonetcdf.py         |   5 +-
+ TRDIstuff/__init__.py                |   7 +-
+ __init__.py                          |  10 +--
+ requirements-dev.txt                 |   5 ++
+ setup.py                             |  45 ++++-------
+ tests/.gitattributes                 |   1 +
+ tests/9991wh000.000                  |   3 +
+ tests/test_TRDIpd0_analyzepd0file.py | 147 +++++++++++++++++++++++++++++++++++
+ 12 files changed, 236 insertions(+), 50 deletions(-)
+ create mode 100644 .travis.yml
+ create mode 100644 requirements-dev.txt
+ create mode 100644 tests/.gitattributes
+ create mode 100644 tests/9991wh000.000
+ create mode 100644 tests/test_TRDIpd0_analyzepd0file.py
+
+(pkgADCPy) c:\projects\python\ADCPy\docs>git branch
+  add-docs
+  add-tests1
+* master
+  package-prep
+```
+
+I probably want to apy attention to using the --no-ff switch next time, https://nvie.com/posts/a-successful-git-branching-model/ says "The --no-ff flag causes the merge to always create a new commit object, even if the merge could be performed with a fast-forward. This avoids losing information about the historical existence of a feature branch and groups together all commits that together added the feature. "
 
 References:
 * http://xarray.pydata.org/en/stable/contributing.html#creating-a-branch
@@ -87,3 +173,4 @@ References:
 * https://stackoverflow.com/questions/9529497/what-is-origin-in-git
 * https://www.git-tower.com/learn/git/glossary/origin
 * https://stackoverflow.com/questions/1709177/git-pull-a-certain-branch-from-github
+* https://stackabuse.com/git-merge-branch-into-master/
