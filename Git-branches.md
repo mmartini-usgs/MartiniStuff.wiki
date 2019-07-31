@@ -165,7 +165,53 @@ Fast-forward
   package-prep
 ```
 
-I probably want to apy attention to using the --no-ff switch next time, https://nvie.com/posts/a-successful-git-branching-model/ says "The --no-ff flag causes the merge to always create a new commit object, even if the merge could be performed with a fast-forward. This avoids losing information about the historical existence of a feature branch and groups together all commits that together added the feature. "
+I probably want to pay attention to using the --no-ff switch next time, https://nvie.com/posts/a-successful-git-branching-model/ says "The --no-ff flag causes the merge to always create a new commit object, even if the merge could be performed with a fast-forward. This avoids losing information about the historical existence of a feature branch and groups together all commits that together added the feature. "
+
+So we are merged locally, we now need to push those new things on master - to github.  Here is what that looks like:
+
+```
+(pkgADCPy) c:\projects\python\ADCPy\docs>git remote show origin
+* remote origin
+  Fetch URL: https://github.com/mmartini-usgs/ADCPy
+  Push  URL: https://github.com/mmartini-usgs/ADCPy
+  HEAD branch: master
+  Remote branches:
+    add-docs     tracked
+    master       tracked
+    package-prep tracked
+  Local branches configured for 'git pull':
+    add-docs merges with remote add-docs
+    master   merges with remote master
+  Local refs configured for 'git push':
+    add-docs     pushes to add-docs     (up to date)
+    master       pushes to master       (fast-forwardable)
+    package-prep pushes to package-prep (up to date)
+```
+"fast-forwardable" means that we are good to go to push things to github.  We are in the master branch, so we don't need to specify a branch name.  
+```
+(pkgADCPy) c:\projects\python\ADCPy\docs>git push origin
+Total 0 (delta 0), reused 0 (delta 0)
+To https://github.com/mmartini-usgs/ADCPy
+   6c25b7d..b63fcde  master -> master
+
+(pkgADCPy) c:\projects\python\ADCPy\docs>git remote show origin
+* remote origin
+  Fetch URL: https://github.com/mmartini-usgs/ADCPy
+  Push  URL: https://github.com/mmartini-usgs/ADCPy
+  HEAD branch: master
+  Remote branches:
+    add-docs     tracked
+    master       tracked
+    package-prep tracked
+  Local branches configured for 'git pull':
+    add-docs merges with remote add-docs
+    master   merges with remote master
+  Local refs configured for 'git push':
+    add-docs     pushes to add-docs     (up to date)
+    master       pushes to master       (up to date)
+    package-prep pushes to package-prep (up to date)
+```
+
 
 References:
 * http://xarray.pydata.org/en/stable/contributing.html#creating-a-branch
