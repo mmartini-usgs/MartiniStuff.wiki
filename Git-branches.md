@@ -2,6 +2,8 @@ So this is a concept in git I found a little harder to grok than in SVN, for wha
 
 I also like this model of using branches to do development, and am trying out that concept:  https://nvie.com/posts/a-successful-git-branching-model/
 
+### making a feature branch, working with it, merging back to master
+
 Here I make my new branch and switch to it.  Note how the asterisk changes below.  
 
 ```
@@ -211,7 +213,136 @@ To https://github.com/mmartini-usgs/ADCPy
     master       pushes to master       (up to date)
     package-prep pushes to package-prep (up to date)
 ```
+### working on master, and then updating a feature branch
 
+So I made some changes to master, ideally, I should have done this in the feature branch.  I didn't so let's see how I'd then correct my workflow.  These were docs related changes that I really wanted in my add-docs branch.
+
+This time I had done the commit from inside pycharm and pushed from the command line.  What is interesting is that git push and git push origin master are all the same in this context.
+
+```
+(pkgADCPy) c:\projects\python\ADCPy>git remote show origin
+* remote origin
+  Fetch URL: https://github.com/mmartini-usgs/ADCPy
+  Push  URL: https://github.com/mmartini-usgs/ADCPy
+  HEAD branch: master
+  Remote branches:
+    add-docs     tracked
+    master       tracked
+    package-prep tracked
+  Local branches configured for 'git pull':
+    add-docs merges with remote add-docs
+    master   merges with remote master
+  Local refs configured for 'git push':
+    add-docs     pushes to add-docs     (up to date)
+    master       pushes to master       (fast-forwardable)
+    package-prep pushes to package-prep (up to date)
+
+(pkgADCPy) c:\projects\python\ADCPy>git push
+Enumerating objects: 9, done.
+Counting objects: 100% (9/9), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (5/5), done.
+Writing objects: 100% (5/5), 1.83 KiB | 935.00 KiB/s, done.
+Total 5 (delta 4), reused 0 (delta 0)
+remote: Resolving deltas: 100% (4/4), completed with 4 local objects.
+To https://github.com/mmartini-usgs/ADCPy
+   b63fcde..8928cc9  master -> master
+
+(pkgADCPy) c:\projects\python\ADCPy>git remote show origin
+* remote origin
+  Fetch URL: https://github.com/mmartini-usgs/ADCPy
+  Push  URL: https://github.com/mmartini-usgs/ADCPy
+  HEAD branch: master
+  Remote branches:
+    add-docs     tracked
+    master       tracked
+    package-prep tracked
+  Local branches configured for 'git pull':
+    add-docs merges with remote add-docs
+    master   merges with remote master
+  Local refs configured for 'git push':
+    add-docs     pushes to add-docs     (up to date)
+    master       pushes to master       (up to date)
+    package-prep pushes to package-prep (up to date)
+
+(pkgADCPy) c:\projects\python\ADCPy>git branch
+  add-docs
+  add-tests1
+* master
+  package-prep
+
+(pkgADCPy) c:\projects\python\ADCPy>git push origin
+Everything up-to-date
+
+(pkgADCPy) c:\projects\python\ADCPy>git push origin master
+Everything up-to-date
+```
+With the changes on github in the master branch, I now need them over in add-docs so I can perform tidier workflow from now on.  So I move over to add-docs locally, and then fetch the changes.  The -p prunes the history from master.
+```
+(pkgADCPy) c:\projects\python\ADCPy>git checkout add-docs
+Switched to branch 'add-docs'
+Your branch is up to date with 'origin/add-docs'.
+
+(pkgADCPy) c:\projects\python\ADCPy>git branch
+* add-docs
+  add-tests1
+  master
+  package-prep
+
+(pkgADCPy) c:\projects\python\ADCPy>git fetch -p origin
+
+(pkgADCPy) c:\projects\python\ADCPy>git remote show origin
+* remote origin
+  Fetch URL: https://github.com/mmartini-usgs/ADCPy
+  Push  URL: https://github.com/mmartini-usgs/ADCPy
+  HEAD branch: master
+  Remote branches:
+    add-docs     tracked
+    master       tracked
+    package-prep tracked
+  Local branches configured for 'git pull':
+    add-docs merges with remote add-docs
+    master   merges with remote master
+  Local refs configured for 'git push':
+    add-docs     pushes to add-docs     (up to date)
+    master       pushes to master       (up to date)
+    package-prep pushes to package-prep (up to date)
+```
+Finally, merge the changes I have fetched into the branch I'm in, e.g. merge master into add-docs.  pycharm is very smart, it also switches to add-docs.
+```
+(pkgADCPy) c:\projects\python\ADCPy>git branch
+* add-docs
+  add-tests1
+  master
+  package-prep
+
+(pkgADCPy) c:\projects\python\ADCPy>git merge origin/master
+Updating 6c25b7d..8928cc9
+Fast-forward
+ .travis.yml                          |  51 +++++++
+ EPICstuff/ADCPcdf2ncEPIC.py          |   4 +-
+ EPICstuff/__init__.py                |   1 +
+ EPICstuff/reshapeEPIC.py             | 261 ++++++++++++++++++-----------------
+ Nortekstuff/__init__.py              |   7 +-
+ TODO.md                              |   6 +
+ TRDIstuff/TRDIpd0tonetcdf.py         |   5 +-
+ TRDIstuff/__init__.py                |   7 +-
+ __init__.py                          |  10 +-
+ requirements-dev.txt                 |   5 +
+ setup.py                             |  45 +++---
+ tests/.gitattributes                 |   1 +
+ tests/9991wh000.000                  |   3 +
+ tests/test_TRDIpd0_analyzepd0file.py | 147 ++++++++++++++++++++
+ 14 files changed, 380 insertions(+), 173 deletions(-)
+ create mode 100644 .travis.yml
+ create mode 100644 requirements-dev.txt
+ create mode 100644 tests/.gitattributes
+ create mode 100644 tests/9991wh000.000
+ create mode 100644 tests/test_TRDIpd0_analyzepd0file.py
+```
+I can demonstrate to myself that master and add-docs are the same by `git diff add-docs master`
+
+Now I can do some work in the add-docs feature branch and start the process all over again.
 
 References:
 * http://xarray.pydata.org/en/stable/contributing.html#creating-a-branch
