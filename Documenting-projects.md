@@ -13,6 +13,6 @@ which in my case is specifically
 
 `sphinx-build -b html . _build` from in the \docs directory.
 
-The make.bat file in the \docs directory also works in windows (from the Anaconda prompt)
+The make.bat file in the \docs directory also works in windows (from the Anaconda prompt), so that once sphinx is all set up for my project, I can type `make html`
 
 
