@@ -25,7 +25,7 @@ The workflow becomes:
 That last line triggers the Travis-CI testing on the server, and you can go over to your Travis-CI account and watch it go live, see the errors and output.  It's super cool.
 
 ### Travis and feature branches
-So the above work flow worked for my first feature branch, package-prep.  However when I push master or add-docs branches, they don't show up on Travis, why?
+So the above work flow worked for my first feature branch, package-prep.  However when I push master or add-docs branches, they don't show up on Travis, why?  Because travis.yml could not be parsed.  This could be seen over on the "requests" page.
 
 ### the travis.yml explained
 Here is what worked well for conda that ocefpaf fixed up for me, with explanatory comments.  Don't cut and paste this code and use it without removing the # lines
