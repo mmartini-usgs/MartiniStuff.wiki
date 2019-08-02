@@ -27,6 +27,63 @@ That last line triggers the Travis-CI testing on the server, and you can go over
 ### Travis and feature branches
 So the above work flow worked for my first feature branch, package-prep.  However when I push master or add-docs branches, they don't show up on Travis, why?
 
+### the travis.yml explained
+Here is what worked well for conda that ocefpaf fixed up for me, with explanatory comments.  Don't cut and paste this code and use it without removing the # lines
+```
+# this setup for Travis recommended by a the conda-forge maintainer ocefpaf
+notifications:
+  email: false
+
+language: minimal
+
+# this build matrix will set up parallel jobs
+# https://docs.travis-ci.com/user/build-matrix/
+# each is independent - the tarball will be built no matter what happens with the tests
+matrix:
+  fast_finish: true
+  include:
+    - name: "python-3.6"
+      env: PY=3.6
+    - name: "python-3.7"
+      env: PY=3.7
+    - name: "tarball"
+      env: PY=3.7
+
+before_install:
+  # Install miniconda and create TEST env.
+  - |
+    wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O miniconda.sh
+    bash miniconda.sh -b -p $HOME/miniconda
+    export PATH="$HOME/miniconda/bin:$PATH"
+    conda config --set always_yes yes --set changeps1 no --set show_channel_urls true
+    conda update --quiet conda
+    conda config --add channels conda-forge --force
+    conda config --set channel_priority strict
+    conda config --set safety_checks disabled
+    conda create --name TEST python=$PY --file requirements.txt --file requirements-dev.txt
+    source activate TEST
+    conda info --all
+
+install:
+  - pip install -e . --no-deps --force-reinstall
+
+script:
+  - if [[ $TRAVIS_JOB_NAME == python-* ]]; then
+      cp -r tests/ /tmp ;
+      # the pytest call invokes the following:
+      # -n is the pytest-xdist parameter for number of parallel CPUs to use, speeds things up
+      # -rxs ia a report of xfailed, skipped
+      # with &&, subsequent commands only run if prior executes are successful
+      pushd /tmp && pytest -n 2 -rxs tests && popd ;
+    fi
+
+  - if [[ $TRAVIS_JOB_NAME == 'tarball' ]]; then
+      pip wheel . -w dist --no-deps ;
+      check-manifest --verbose ;
+      twine check dist/* ;
+    fi
+```
+
 References:
 * https://docs.travis-ci.com/user/tutorial/
 * https://stackoverflow.com/questions/35972415/python-import-fails-on-travisci-but-not-locally
