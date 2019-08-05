@@ -1,4 +1,6 @@
-Here I have notes on how I have done a first set of documentation for my ADCPy package, on windows, using sphynx.
+**Using sphinx**
+
+Here I have notes on how I have done a first set of documentation for my ADCPy package, on windows, using sphinx.  This is the widely recommended package for automatically generating docs fora  variety of purposes, html, LaTex, etc.
 
 My references are:
 - https://www.sphinx-doc.org/en/master/usage/quickstart.html
@@ -13,6 +15,15 @@ which in my case is specifically
 
 `sphinx-build -b html . _build` from in the \docs directory.
 
-The make.bat file in the \docs directory also works in windows (from the Anaconda prompt), so that once sphinx is all set up for my project, I can type `make html`
+The make.bat file in the \docs directory also works in windows (from the Anaconda prompt), so that once sphinx is all set up for my project, I can type `make html` though I do not find the original command so onerous.
 
+**Doing it once, in one place and only one place**
+
+I wanted to be able to write documentation once, and only once.  Thus, I need a format that will display well in Juyter notebook (using pring(myfunction.__doc__) and also be readable by sphinx (reStructuredText).  So far, I have had good luck writing to the function definition style listed here: https://pythonhosted.org/an_example_pypi_project/sphinx.html#function-definitions and including the sphinx.ext.napoleon in the extensions list in conf.py.
+
+References
+* https://docs.python-guide.org/writing/documentation/
+* https://gisellezeno.com/tutorials/sphinx-for-python-documentation.html
+* https://thomas-cokelaer.info/tutorials/sphinx/rest_syntax.html
+* https://pythonhosted.org/an_example_pypi_project/sphinx.html
 
