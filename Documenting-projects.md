@@ -21,6 +21,8 @@ The make.bat file in the \docs directory also works in windows (from the Anacond
 
 I wanted to be able to write documentation once, and only once.  Thus, I need a format that will display well in Juyter notebook (using pring(myfunction.__doc__) and also be readable by sphinx (reStructuredText).  So far, I have had good luck writing to the function definition style listed here: https://pythonhosted.org/an_example_pypi_project/sphinx.html#function-definitions and including the sphinx.ext.napoleon in the extensions list in conf.py.
 
+With this approach I am very close to what I want, except I don't yet have all the functions in a module getting parsed properly.
+
 References
 * https://docs.python-guide.org/writing/documentation/
 * https://gisellezeno.com/tutorials/sphinx-for-python-documentation.html
