@@ -1,4 +1,4 @@
-So this is a concept in git I found a little harder to grok than in SVN, for whatever reason.  I have put here a session where I created a branch worked with it, merged someone's pull request, with the output, to remind myself of how the pointers are changed when one works with branches.  
+So this is a concept in git I found a little harder to grok than in SVN, for whatever reason.  I have put here a session where I created a branch worked with it, merged someone's pull request, worked on another branch, resolved a conflict, and brought it all together into master, with the output, to remind myself of how the pointers are changed when one works with branches.  
 
 I also like this model of using branches to do development, and am trying out that concept:  https://nvie.com/posts/a-successful-git-branching-model/
 
@@ -385,7 +385,15 @@ Please, commit your changes before you merge.
 Already up to date.
 ```
 Now I can push to github.
-
+```
+(pkgADCPy) C:\projects\python\ADCPy\docs>git push origin
+Enumerating objects: 1, done.
+Counting objects: 100% (1/1), done.
+Writing objects: 100% (1/1), 224 bytes | 224.00 KiB/s, done.
+Total 1 (delta 0), reused 0 (delta 0)
+To https://github.com/mmartini-usgs/ADCPy
+   981b23b..9bc7ce1  master -> master
+```
 
 References:
 * http://xarray.pydata.org/en/stable/contributing.html#creating-a-branch
