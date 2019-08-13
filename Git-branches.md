@@ -344,6 +344,17 @@ I can demonstrate to myself that master and add-docs are the same by `git diff a
 
 Now I can do some work in the add-docs feature branch and start the process all over again.
 
+### Dealing with conflicts
+
+So I have been doing more work in a branch, this time in my add-docs, adding doc strings, bringing the code up to PEP8, presumably not complicated changes.  Now I wish to merge into the master branch.  I have pushed all my changes to add-docs branch on github.  Now I make the merge locally.  I checkout master to switch to it and then `git merge add-docs`.  And I find I have a conflict.  Here's what that looks like:
+```
+(pkgADCPy) C:\projects\python\ADCPy\docs>git merge add-docs
+Auto-merging EPICstuff/reshapeEPIC.py
+CONFLICT (content): Merge conflict in EPICstuff/reshapeEPIC.py
+Automatic merge failed; fix conflicts and then commit the result.
+```
+Here I know tortoise-git better than pycharm.  I right click on the offending file and use the winmerge to decide what to do.  In this case, `theirs` or the add-docs version (remember I am now in the master branch) was what I wanted. Back in pycharm: git->resolve->use theirs accepts what I want.  So now master, on my computer, is merged and as I want it.
+
 References:
 * http://xarray.pydata.org/en/stable/contributing.html#creating-a-branch
 * https://nvie.com/posts/a-successful-git-branching-model/
