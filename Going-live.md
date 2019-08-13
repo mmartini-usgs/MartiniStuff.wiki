@@ -28,7 +28,7 @@ I succeeded in making my test distribution on the test.pypi.org site.  I was abl
 - remade my package (`python setup.py sdist bdist_wheel`)
 - uploaded to my my new pypi.org account, and confirmed it was there.
 - test that pip install adcpy works
-- find out that I have some fun issues with imports, and that is to be sovled next
+- find out that I have some fun issues with imports, and that is to be solved next
 
 References:
 - https://pypi.org/help/#file-name-reuse
