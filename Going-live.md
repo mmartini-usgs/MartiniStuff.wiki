@@ -17,3 +17,7 @@ I succeeded in making my test distribution on the test.pypi.org site.  I was abl
 - Now I need to install it, and if simply installing ADCPy, pip tells me I already have ADCPy.  I could remove it, and instead I install the new version explicitly:  `python -m pip install --index-url https://test.pypi.org/simple/ --no-deps ADCPy==0.0.1`
 - I can see my uploaded builds here:  https://test.pypi.org/manage/project/adcpy/releases/
 - After making more changes I try an upload again, using the `python -m twine upload --repository-url https://test.pypi.org/legacy/ dist/*`.  Note that a trailing / is necessary in the url.  
+- Another problem I hit is that twine, and/or pypi, will not upload a file name that has been used before.  One gets around this by incrementing the version number in setup.py, and as I am practicing, I have ended up with a lot of versions.  So be sure to use versioning such as x.y.z and increment the z part for all this foolishness. 
+
+References:
+- https://pypi.org/help/#file-name-reuse
