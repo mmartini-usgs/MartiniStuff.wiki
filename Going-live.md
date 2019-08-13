@@ -16,4 +16,4 @@ I succeeded in making my test distribution on the test.pypi.org site.  I was abl
 - uploaded it: `python -m twine upload --repository-url https://test.pypi.org/legacy dist/*` and a new version appears in my test account
 - Now I need to install it, and if simply installing ADCPy, pip tells me I already have ADCPy.  I could remove it, and instead I install the new version explicitly:  `python -m pip install --index-url https://test.pypi.org/simple/ --no-deps ADCPy==0.0.1`
 - I can see my uploaded builds here:  https://test.pypi.org/manage/project/adcpy/releases/
-- After making more changes I try an upload again, using the `python -m twine upload --repository-url https://test.pypi.org/legacy/ dist/*`.  Note that a trailing / is necessary in the url.  This time I get no complaint and the newest version (0.0.3) uploads and appears.
+- After making more changes I try an upload again, using the `python -m twine upload --repository-url https://test.pypi.org/legacy/ dist/*`.  Note that a trailing / is necessary in the url.  
