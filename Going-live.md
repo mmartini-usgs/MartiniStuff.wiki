@@ -1,6 +1,6 @@
 So recently I was encouraged to put one of my packages on PyPI.  Very encouraging.  Except.  I also need to learn how to package it correctly, set up testing and documentation.  This page is notes to myself on how I am learning to do that.
 
-# setting up a package
+# setting up a package and practicing the upload process
 
 First, organize the package correctly.  
 Here is the tutorial I am following and some references that were helpful:  
@@ -18,6 +18,17 @@ I succeeded in making my test distribution on the test.pypi.org site.  I was abl
 - I can see my uploaded builds here:  https://test.pypi.org/manage/project/adcpy/releases/
 - After making more changes I try an upload again, using the `python -m twine upload --repository-url https://test.pypi.org/legacy/ dist/*`.  Note that a trailing / is necessary in the url.  
 - Pypi, will not allow a file name that has been used before - ever.  One gets around this by incrementing the version number in setup.py, and as I am practicing, I have ended up with a lot of versions.  So be sure to use versioning such as x.y.z and increment the z part for all this foolishness. I also was deleting the other versions, and one can avoid that by using `--skip-existing`.  Pypi.org does this by intent, to avoid confusion down the line, so as I learn, there will simply be a ton of versions.
+
+# going live for reals on pypi.org
+
+- first, I had to make another account on pypi.org, this is separate from the test version above.
+- I checked to be sure there wasn't already and adcpy on pypi.org
+- rolled back my version to 0.0.0, and removed all the old versions in the dist directory, those were practice
+- committed and pushed to github, confirmed the travis tests have passed
+- remade my package (`python setup.py sdist bdist_wheel`)
+- uploaded to my my new pypi.org account, and confirmed it was there.
+- test that pip install adcpy works
+- find out that I have some fun issues with imports, and that is to be sovled next
 
 References:
 - https://pypi.org/help/#file-name-reuse
