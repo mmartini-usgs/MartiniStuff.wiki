@@ -355,6 +355,38 @@ Automatic merge failed; fix conflicts and then commit the result.
 ```
 Here I know tortoise-git better than pycharm.  I right click on the offending file and use the winmerge to decide what to do.  In this case, `theirs` or the add-docs version (remember I am now in the master branch) was what I wanted. Back in pycharm: git->resolve->use theirs accepts what I want.  So now master, on my computer, is merged and as I want it.
 
+At this point, are we merged?  I try the merge again and find that not quite... I didn't commit the result.  When I do, and try to merge, the merge is up to date.
+```
+(pkgADCPy) C:\projects\python\ADCPy\docs>git merge add-docs
+fatal: You have not concluded your merge (MERGE_HEAD exists).
+Please, commit your changes before you merge.
+
+(pkgADCPy) C:\projects\python\ADCPy\docs>git commit -a -m "merging add-docs to master"
+[master 9bc7ce1] merging add-docs to master
+
+(pkgADCPy) C:\projects\python\ADCPy\docs>git remote show origin
+* remote origin
+  Fetch URL: https://github.com/mmartini-usgs/ADCPy
+  Push  URL: https://github.com/mmartini-usgs/ADCPy
+  HEAD branch: master
+  Remote branches:
+    add-docs     tracked
+    master       tracked
+    package-prep tracked
+  Local branches configured for 'git pull':
+    add-docs merges with remote add-docs
+    master   merges with remote master
+  Local refs configured for 'git push':
+    add-docs     pushes to add-docs     (up to date)
+    master       pushes to master       (fast-forwardable)
+    package-prep pushes to package-prep (up to date)
+
+(pkgADCPy) C:\projects\python\ADCPy\docs>git merge add-docs
+Already up to date.
+```
+Now I can push to github.
+
+
 References:
 * http://xarray.pydata.org/en/stable/contributing.html#creating-a-branch
 * https://nvie.com/posts/a-successful-git-branching-model/
