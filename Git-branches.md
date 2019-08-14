@@ -402,3 +402,4 @@ References:
 * https://www.git-tower.com/learn/git/glossary/origin
 * https://stackoverflow.com/questions/1709177/git-pull-a-certain-branch-from-github
 * https://stackabuse.com/git-merge-branch-into-master/
+* updating a feature branch https://gist.github.com/santisbon/a1a60db1fb8eecd1beeacd986ae5d3ca
