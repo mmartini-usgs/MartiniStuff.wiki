@@ -23,6 +23,8 @@ I wanted to be able to write documentation once, and only once.  Thus, I need a 
 
 With this approach I am very close to what I want, except I don't yet have all the functions in a module getting parsed properly.
 
+In spite of some minor markup issues, I now have my package on pypi and therefore need the docs on readthedocs.org.  This was straightforward - make an account on readthedocs.org and link it to github.  Then select the project.  My current problem is that I'm updating a branch, and readthedocs is building what is in master.
+
 References
 * https://docs.python-guide.org/writing/documentation/
 * https://gisellezeno.com/tutorials/sphinx-for-python-documentation.html
