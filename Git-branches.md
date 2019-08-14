@@ -395,6 +395,10 @@ To https://github.com/mmartini-usgs/ADCPy
    981b23b..9bc7ce1  master -> master
 ```
 
+# Deleting a branch you are finished with
+
+Finally done putting together the very first version of my package and getting it live on Pypi, we are now done with the package-prep branch, we have made a dev branch for changes going forward.  First I `git diff master package-prep` to make sure I haven't forgotten anything.  THen I delete it locally `git branch -d package-prep` and on github with `git push origin --delete package-prep`
+
 References:
 * http://xarray.pydata.org/en/stable/contributing.html#creating-a-branch
 * https://nvie.com/posts/a-successful-git-branching-model/
@@ -403,3 +407,4 @@ References:
 * https://stackoverflow.com/questions/1709177/git-pull-a-certain-branch-from-github
 * https://stackabuse.com/git-merge-branch-into-master/
 * updating a feature branch https://gist.github.com/santisbon/a1a60db1fb8eecd1beeacd986ae5d3ca
+* https://stackoverflow.com/questions/5330145/when-to-delete-branches-in-git
