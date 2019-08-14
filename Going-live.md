@@ -35,3 +35,4 @@ References:
 - https://pypi.org/help/#file-name-reuse
 - https://stackoverflow.com/questions/52016336/how-to-upload-new-versions-of-project-to-pypi-with-twine
 - https://buildmedia.readthedocs.org/media/pdf/twine/latest/twine.pdf
+- https://realpython.com/python-application-layouts/
