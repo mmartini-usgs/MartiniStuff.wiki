@@ -15,7 +15,16 @@ That did not remove the hooks from git, so no matter what I did - those files we
 
 `git lfs updated`
 
-With git lfs updating the hooks in git,I could finally add the data directory and all its sub directories back to git.  And this worked.  My code can be seen online at github and my README.md displays as it should.  
+With git lfs updating the hooks in git, I could finally add the data directory and all its sub directories back to git.  And this worked.  My code can be seen online at github and my README.md displays as it should.  
+
+Doing this in a new directory, while in my new directory, I had to add the .gitattributes again, so it looked like this:
+```
+git lfs track "the_new_big_data_file"
+git add .gitattributes
+git add the_new_big_data_file
+git commit -a -m "adding a new data file to a new directory"
+git push origin the_branch_I'm_in
+```
 
 Some handy commands to remember:
 - `git lfs ls-files` to list the files being tracked
