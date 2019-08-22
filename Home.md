@@ -204,4 +204,7 @@ Things to fill in:
 
 back to Python Topic page https://cmgsoft.repositoryhosting.com/trac/cmgsoft_m-cmg/wiki/python_topics
 
+References and other sources:
+* Eric Firing's Data Analysis Class pages:  https://currents.soest.hawaii.edu/ocn_data_analysis/index.html
+
 Written by Marinna Martini https://github.com/mmartini-usgs
