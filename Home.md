@@ -40,6 +40,8 @@ Then set:
 `c.NotebookApp.notebook_dir = 'c:/users/myusername'`
 or set it to whatever path is most convenient for you to start in.  I use my data drive, e:
 
+Or set your starting point each time you run jupyter notebook by: `jupyter notebook --notebook-dir=%CD%` where "%CD%" inserts your current directory, or you can specify a directory, such as `jupyter notebook --notebook-dir="e://"`
+
 This is documented by our own Rich Signell in https://stackoverflow.com/questions/39252884/jupyter-notebook-starting-directory/41513268?r=SearchResults&s=1|59.4092#41513268
 
 For Jupyter you will also want these extensions:
