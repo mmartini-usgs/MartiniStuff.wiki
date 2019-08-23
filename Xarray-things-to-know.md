@@ -2,6 +2,13 @@ Here I collect some of the idiosyncrasies to know about using xarray
 
 The syntax varies between the netCDF4, xarray and other packages: (`nc['varname'][:] != ds.val.values` and don't forget it!)
 
+### decoding CF time
+We are in the future moving to CF conventions, and thus, CF time.  Beware that to decode CF time correctly when opening a netCDF file with xarray, you must use decode_cf.  Recommended is this if both time types are present in the file:
+```
+vars2omit = {'EPIC_time', 'EPIC_time2'}
+ds = xr.open_dataset(ncFile, decode_times=True, use_cftime=True, drop_variables=vars2omit)
+```
+
 ### EPIC time
 Most of our data still follow PMEL EPIC conventions (and we do convert to CF, that is another topic).  These data have time as time (Julian day) and time2 (milliseconds from the start of the day).  Xarray does not like this and you need to open the dataset as decode_times = False.  Then read time and time2 and convert to CF.  In stglib (https://github.com/dnowacki-usgs/stglib) there is epic_to_cf_time and epic_to_datetime to help with these time issues.
 
