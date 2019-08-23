@@ -3,7 +3,7 @@ Here I collect some of the idiosyncrasies to know about using xarray
 The syntax varies between the netCDF4, xarray and other packages: (`nc['varname'][:] != ds.val.values` and don't forget it!)
 
 ### decoding CF time
-We are in the future moving to CF conventions, and thus, CF time.  Beware that to decode CF time correctly when opening a netCDF file with xarray, you must use decode_cf.  Recommended is this if both time types are present in the file:
+We are in the future moving to CF conventions, and thus, CF time.  Beware that to decode CF time correctly when opening a netCDF file with xarray, you must use use_cftime.  Recommended is this if both time types are present in the file:
 ```
 vars2omit = {'EPIC_time', 'EPIC_time2'}
 ds = xr.open_dataset(ncFile, decode_times=True, use_cftime=True, 
