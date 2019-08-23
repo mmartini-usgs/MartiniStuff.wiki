@@ -30,6 +30,5 @@ References
 * https://docs.python-guide.org/writing/documentation/
 * https://gisellezeno.com/tutorials/sphinx-for-python-documentation.html
 * https://thomas-cokelaer.info/tutorials/sphinx/rest_syntax.html
-* https://pythonhosted.org/an_example_pypi_project/sphinx.html
 * https://www.jetbrains.com/help/pycharm/2019.1/type-syntax-for-docstrings.html
 
