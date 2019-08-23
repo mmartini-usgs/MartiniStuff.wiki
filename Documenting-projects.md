@@ -26,6 +26,7 @@ With this approach I am very close to what I want, except I don't yet have all t
 In spite of some minor markup issues, I now have my package on pypi and therefore need the docs on readthedocs.org.  This was straightforward - make an account on readthedocs.org and link it to github.  Then select the project.  My current problem is that I'm updating a branch, and readthedocs is building what is in master.  This was easily solved by pointing to the branch in the readthedocs build settings in project settings -> advanced settings -> default branch.
 
 References
+* Sphinx markdown https://pythonhosted.org/an_example_pypi_project/sphinx.html
 * https://docs.python-guide.org/writing/documentation/
 * https://gisellezeno.com/tutorials/sphinx-for-python-documentation.html
 * https://thomas-cokelaer.info/tutorials/sphinx/rest_syntax.html
