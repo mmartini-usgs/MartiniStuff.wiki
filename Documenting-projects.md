@@ -2,8 +2,7 @@
 
 Here I have notes on how I have done a first set of documentation for my ADCPy package, on windows, using sphinx.  This is the widely recommended package for automatically generating docs fora  variety of purposes, html, LaTex, etc.
 
-My references are:
-- https://www.sphinx-doc.org/en/master/usage/quickstart.html
+I started with: https://www.sphinx-doc.org/en/master/usage/quickstart.html
 
 At SciPy I ran into trouble assuming that I needed a linux environment of some kid on my windows box to make package documentation.  Everyone else around me assumed the same thing.  This is not the case.
 
@@ -24,6 +23,8 @@ I wanted to be able to write documentation once, and only once.  Thus, I need a 
 With this approach I am very close to what I want, except I don't yet have all the functions in a module getting parsed properly.
 
 In spite of some minor markup issues, I now have my package on pypi and therefore need the docs on readthedocs.org.  This was straightforward - make an account on readthedocs.org and link it to github.  Then select the project.  My current problem is that I'm updating a branch, and readthedocs is building what is in master.  This was easily solved by pointing to the branch in the readthedocs build settings in project settings -> advanced settings -> default branch.
+
+Here is a second way to do the docs, and to automatically have the .rst files generated per https://gisellezeno.com/tutorials/sphinx-for-python-documentation.html
 
 References
 * Sphinx markdown https://pythonhosted.org/an_example_pypi_project/sphinx.html
