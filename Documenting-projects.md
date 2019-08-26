@@ -26,10 +26,15 @@ In spite of some minor markup issues, I now have my package on pypi and therefor
 
 I am still having trouble getting the .rst file structure correct.
 
-Here is a second way to do the docs, and to automatically have the .rst files generated.  In my add-docs branch, I delete everything from the previous attempt.  I follow https://gisellezeno.com/tutorials/sphinx-for-python-documentation.html.  In conf.y I made the following adjustments:
+Here is a second way to do the docs, and to automatically have the .rst files generated.  In my add-docs branch, I delete everything from the previous attempt.  I follow https://gisellezeno.com/tutorials/sphinx-for-python-documentation.html.  
+
+In 'conf.py' I made the following adjustments:
 * I was not asked about autodoc, so  had to manually add 'sphinx.ext.autodoc' to extensions 
 * did the path setup, with '..' as the path to my code
-The ran `sphinx-apidoc -f -o source ..` to generate the .rst file structure
+
+Then ran `sphinx-apidoc -f -o source ..` to generate the .rst file structure
+
+And have discovered that the way my module is structured is a problem here in the docs as well as how things are loaded.  I will indeed need to restructure it.
 
 References
 * Sphinx markdown https://pythonhosted.org/an_example_pypi_project/sphinx.html
