@@ -24,7 +24,12 @@ With this approach I am very close to what I want, except I don't yet have all t
 
 In spite of some minor markup issues, I now have my package on pypi and therefore need the docs on readthedocs.org.  This was straightforward - make an account on readthedocs.org and link it to github.  Then select the project.  My current problem is that I'm updating a branch, and readthedocs is building what is in master.  This was easily solved by pointing to the branch in the readthedocs build settings in project settings -> advanced settings -> default branch.
 
-Here is a second way to do the docs, and to automatically have the .rst files generated per https://gisellezeno.com/tutorials/sphinx-for-python-documentation.html
+I am still having trouble getting the .rst file structure correct.
+
+Here is a second way to do the docs, and to automatically have the .rst files generated.  In my add-docs branch, I delete everything from the previous attempt.  I follow https://gisellezeno.com/tutorials/sphinx-for-python-documentation.html.  In conf.y I made the following adjustments:
+* I was not asked about autodoc, so  had to manually add 'sphinx.ext.autodoc' to extensions 
+* did the path setup, with '..' as the path to my code
+The ran `sphinx-apidoc -f -o source ..` to generate the .rst file structure
 
 References
 * Sphinx markdown https://pythonhosted.org/an_example_pypi_project/sphinx.html
