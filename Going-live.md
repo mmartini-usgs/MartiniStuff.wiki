@@ -13,10 +13,10 @@ I succeeded in making my test distribution on the test.pypi.org site.  I was abl
 - made edits to the `__init__.py` that were needed
 - changed the version number in setup.py to 0.0.1
 - made the new package, `python setup.py sdist bdist_wheel`, and a version 0.0.1 appears in my dist directory
-- uploaded it: `python -m twine upload --repository-url https://test.pypi.org/legacy/ dist/*` and a new version appears in my test account
+- uploaded it: `python -m twine upload --repository-url https://test.pypi.org/legacy/ dist/*` and a new version appears in my test account, note that a trailing / is necessary in the url.  
 - Now I need to install it, and if simply installing ADCPy, pip tells me I already have ADCPy.  I could remove it, and instead I install the new version explicitly:  `python -m pip install --index-url https://test.pypi.org/simple/ --no-deps ADCPy==0.0.1`
 - I can see my uploaded builds here:  https://test.pypi.org/manage/project/adcpy/releases/
-- After making more changes I try an upload again, using the `python -m twine upload --repository-url https://test.pypi.org/legacy/ dist/*`.  Note that a trailing / is necessary in the url.  
+- After making more changes I try an upload again, using the `python -m twine upload --repository-url https://test.pypi.org/legacy/ dist/*`.  
 - Pypi, will not allow a file name that has been used before - ever.  One gets around this by incrementing the version number in setup.py, and as I am practicing, I have ended up with a lot of versions.  So be sure to use versioning such as x.y.z and increment the z part for all this foolishness. I also was deleting the other versions, and one can avoid that by using `--skip-existing`.  Pypi.org does this by intent, to avoid confusion down the line, so as I learn, there will simply be a ton of versions.
 
 # going live for reals on pypi.org
