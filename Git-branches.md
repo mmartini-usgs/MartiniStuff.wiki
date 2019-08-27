@@ -485,7 +485,7 @@ Auto-merging stglib/core/cmd.py
 Auto-merging setup.py
 Automatic merge failed; fix conflicts and then commit the result.
 ```
-In this case the remote has diverged significantly from my fork.  I could delete this version and create a new fork.
+In this case the remote has diverged significantly from my fork.  I could delete this version and create a new fork.  However, there were only two files involved, so I simply accepted "their" version, committed the result and pushed my local master branch to origin (my fork).
 
 References:
 * http://xarray.pydata.org/en/stable/contributing.html#creating-a-branch
