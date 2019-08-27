@@ -1,5 +1,8 @@
 So recently I was encouraged to put one of my packages on PyPI.  Very encouraging.  Except.  I also need to learn how to package it correctly, set up testing and documentation.  This page is notes to myself on how I am learning to do that.
 
+This page also assumes that you have made yourself a repository, per https://help.github.com/en/articles/create-a-repo
+
+
 # setting up a package and practicing the upload process
 
 First, organize the package correctly.  
