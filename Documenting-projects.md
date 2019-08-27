@@ -38,6 +38,7 @@ And have discovered that the way my module is structured is a problem here in th
 
 References
 * Sphinx markdown https://pythonhosted.org/an_example_pypi_project/sphinx.html
+* http://docutils.sourceforge.net/docs/user/rst/quickref.html
 * https://docs.python-guide.org/writing/documentation/
 * https://gisellezeno.com/tutorials/sphinx-for-python-documentation.html
 * https://thomas-cokelaer.info/tutorials/sphinx/rest_syntax.html
