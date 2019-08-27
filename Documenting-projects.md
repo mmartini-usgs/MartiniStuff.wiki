@@ -42,4 +42,5 @@ References
 * https://gisellezeno.com/tutorials/sphinx-for-python-documentation.html
 * https://thomas-cokelaer.info/tutorials/sphinx/rest_syntax.html
 * https://www.jetbrains.com/help/pycharm/2019.1/type-syntax-for-docstrings.html
+* http://docutils.sourceforge.net/docs/ref/rst/restructuredtext.html
 
