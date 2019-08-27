@@ -31,6 +31,18 @@ I succeeded in making my test distribution on the test.pypi.org site.  I was abl
 - find out that I have some fun issues with imports, it turns out, to import my modules, they are not all grouped under ADCPy, rather as the separate directories under ADCPy.  As per this site:  https://realpython.com/python-application-layouts/ I plan to keep the sub-modules separate for now, as two of them deal with different instruments.
 - get the badges!  https://github.com/dwyl/repo-badges
 
+# ways to test things before going live - a summary
+So what if you have made some changes and you aren't ready to go public.  They are on a dev branch, say.  There are a other ways you can import your code:
+* importing and running your code from the project directory, without installing it.  Installing the code means that conda or pip will make a copy of it over in the area where your conda setup is kept and telling python where to look.  You can tell python to look locally without doing an install with this:
+```
+import sys
+sys.path.append('c:\pat\to\mypackage\')
+import mypackage
+```
+* or can do an install locally.  From the package directory that you have cloned it from github, or have on your local drive, do `pip install -e . --no-deps`.  This has been handy for a sanity test of something on a specific branch that is not master.
+* or if you are fixing to make something live and pushing it to test.pypi.org, you can install from there and even give an explicit version number `python -m pip install --index-url https://test.pypi.org/simple/ --no-deps mypackage==0.0.1`
+* finally for completeness there is the full fledged from pypi `pip install mypackage`
+
 References:
 - https://pypi.org/help/#file-name-reuse
 - https://stackoverflow.com/questions/52016336/how-to-upload-new-versions-of-project-to-pypi-with-twine
