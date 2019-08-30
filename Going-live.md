@@ -29,7 +29,7 @@ I succeeded in making my test distribution on the test.pypi.org site.  I was abl
 - rolled back my version to 0.0.0, and removed all the old versions in the dist directory, those were practice
 - committed and pushed to github, confirmed the travis tests have passed
 - remade my package (`python setup.py sdist bdist_wheel`)
-- uploaded to my my new pypi.org account, and confirmed it was there.
+- uploaded to my my new pypi.org account (`python -m twine upload dist/*`), and confirmed it was there.
 - test that pip install adcpy works
 - find out that I have some fun issues with imports, it turns out, to import my modules, they are not all grouped under ADCPy, rather as the separate directories under ADCPy.  As per this site:  https://realpython.com/python-application-layouts/ I plan to keep the sub-modules separate for now, as two of them deal with different instruments.
 - get the badges!  https://github.com/dwyl/repo-badges
