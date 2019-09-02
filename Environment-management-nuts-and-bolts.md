@@ -72,3 +72,6 @@ $ echo "yay!"
 $ which python
 /usr/local/bin/python
 ```
+
+References:
+* https://stackoverflow.com/questions/42309333/explanation-of-different-conda-channels
