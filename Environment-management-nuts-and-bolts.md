@@ -72,6 +72,8 @@ $ echo "yay!"
 $ which python
 /usr/local/bin/python
 ```
+### Other factoids
+Conda configuration is a file called .condarc, the location of which can be found with `conda config --help`
 
 References:
 * https://stackoverflow.com/questions/42309333/explanation-of-different-conda-channels
