@@ -1,7 +1,8 @@
 Here are some notes on setting up Travis-CI with a package in preparation for submission to PyPI or contributing to packages.
 
 First, the package has to have tests.  For that I am using pytest on my own package.  My reference is <br>
-http://doc.pytest.org/en/latest/fixture.html
+http://doc.pytest.org/en/latest/fixture.html <br>
+The key is to pay attention to the naming of the file and the functions in the test file.
 
 I had set up an environment for making the package as I learned how to make a package live here:  <br> 
 https://github.com/mmartini-usgs/MartiniStuff/wiki/Going-live <br>
