@@ -28,7 +28,8 @@ git push origin the_branch_I'm_in
 
 Now again I want to remove just one file.  Here is the sequence that I did that finally, in the end, worked (the prune command was ineffective):
 * delete the line containing the file from the .gitattributes file in the same directory as the target file
-* use tortoise git to delete the file - fully
+* use tortoise git to delete the file - fully, e.g. from git tracking
+
 Then this sequence worked:
 ```
 (base) c:\projects\python\ADCPy\tests>git lfs status
