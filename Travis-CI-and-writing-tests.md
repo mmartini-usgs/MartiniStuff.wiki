@@ -87,19 +87,17 @@ script:
 
 ### data files and relative directories
 We have large data files, large by github and travis standards, even when we make the very small.  For testing, I have some small files on github, and these have already triggered the "data transfer threshold" which required a fee ($60 per year for 600 GB/year bandwidth and 50 GB of storage).  For now, I am well below this, and we will see if this is something that is feasible.  I imagine it will become a problem if lots of people download or fork ADCPy
-To make sure data transfers and storage are minimized, I wanted to have the data in a data directory that might be moved somewhere else if necessary, and figuring out how to do the relative paths right with the strings etc. was a bit of a chore.  I leave here what is in my pytest test file for reference - it still needs to be tested on Travis
+To make sure data transfers and storage are minimized, I wanted to have the data in a data directory that might be moved somewhere else if necessary, and figuring out how to do the relative paths right with the strings etc. was a bit of a chore.  Filipe's preferred way to run on Travis copied the tests over to a temporary directory and this made it difficult to get to the data.  I might figure that out later. For now, I removed the directory change so that the travis run command is merely `pytest -n 2 -rxs tests ;` and then the test setup is like this:
 ```
-# here turns out to be the tests directory
 here = Path(__file__).parent
-# this is a test data file, very simple ADCP file
-# we assume that the travis testing will be run from the root ADCPy directory - 
-# pd0file = here.joinpath("9991wh000.000") # nope
-# fun with path structure and strings.  I leave these here as a reminder.
-# pd0file = r'../data/demo1/9991wh000.000' # this works!!
-pd0file = here.joinpath(r'../data/demo1/9991wh000.000')  # this works!
-# pd0file = here.joinpath("..//data//demo1//9991wh000.000") # nope
-# pd0file = here.joinpath("data//demo1//9991wh000.000") # nope
 
+@pytest.fixture
+def trdipd0_analyzepd0file():
+    import TRDIstuff.TRDIpd0tonetcdf as TRDIpd0
+    print('here is %s' % here)
+    pd0file = here.joinpath(r'../data/demo1/9991wh000.000')  # this works both locally and on Travis!
+    maxens, enslen, ensdata, startofdata = TRDIpd0.analyzepd0file(pd0file)
+    return maxens, enslen, ensdata, startofdata
 ```
 
 References:
