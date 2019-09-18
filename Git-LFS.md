@@ -26,5 +26,38 @@ git commit -a -m "adding a new data file to a new directory"
 git push origin the_branch_I'm_in
 ```
 
+Now again I want to remove just one file.  Here is the sequence that I did that finally, in the end, worked (the prune command was ineffective):
+* delete the line containing the file from the .gitattributes file in the same directory as the target file
+* use tortoise git to delete the file - fully
+Then this sequence worked:
+```
+(base) c:\projects\python\ADCPy\tests>git lfs status
+On branch add-tests
+
+Git LFS objects to be committed:
+
+        ../../../../../C:/projects/python/ADCPy/tests/11121whV23857profiles.pd0 (LFS: 7b2f7c4 -> File: deleted)
+
+Git LFS objects not staged for commit:
+
+        ../../../../../C:/projects/python/ADCPy/tests/.gitattributes (Git: ac242b7 -> File: 7a1b594)
+
+(base) c:\projects\python\ADCPy\tests>git commit -a -m "removing large files from tests, take 2"
+[add-tests 6b090be] removing large files from tests, take 2
+ 2 files changed, 4 deletions(-)
+ delete mode 100644 tests/11121whV23857profiles.pd0
+
+(base) c:\projects\python\ADCPy\tests>git push origin add-tests
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 361 bytes | 361.00 KiB/s, done.
+Total 4 (delta 3), reused 0 (delta 0)
+remote: Resolving deltas: 100% (3/3), completed with 3 local objects.
+To https://github.com/mmartini-usgs/ADCPy
+   d6dbd4e..6b090be  add-tests -> add-tests
+```
+
 Some handy commands to remember:
 - `git lfs ls-files` to list the files being tracked
