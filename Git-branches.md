@@ -487,6 +487,10 @@ Automatic merge failed; fix conflicts and then commit the result.
 ```
 In this case the remote has diverged significantly from my fork.  I could delete this version and create a new fork.  However, there were only two files involved, so I simply accepted "their" version, committed the result and pushed my local master branch to origin (my fork).
 
+Found this little factoid:
+`git fetch upstream && git diff remotes/upstream/master master > changes.diff`
+here: https://gist.github.com/steren/1538982
+
 References:
 * http://xarray.pydata.org/en/stable/contributing.html#creating-a-branch
 * https://nvie.com/posts/a-successful-git-branching-model/
