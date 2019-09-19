@@ -5,8 +5,9 @@ https://git-lfs.github.com/
 
 It will handle files up to 2GB in size.  It stores the files somewhere other than the standard gitub and leaves pointers on github to those files.
 
-I set up my data and demos in a separate directory at the top level of the project.
-My first mistake - and this works, was to have git lfs point to the entire /data directory.  It did so dutifully, and when I went on my project page on github, for each file one can only see "stored with git lfs".  My README.md file for the demo wasn't read - instead the readme area said "stored with git lfs"
+I want my test data and demos in a separate directory at the top level of the project, not integrated with the standard project structure in case it needed to be moved.  The one exception, I have test code that uses the data files.  
+
+**My first mistake** - have git lfs point to the entire /data directory.  It did so dutifully, and when I went on my project page on github, for each file one can only see "stored with git lfs".  My README.md file for the demo wasn't read - instead the readme area said "stored with git lfs"
 
 So I had to undo what I did.  This took some figuring.  While one can use the uninstall command as shown here:
 https://help.github.com/en/articles/removing-files-from-git-large-file-storage
@@ -17,7 +18,9 @@ That did not remove the hooks from git, so no matter what I did - those files we
 
 With git lfs updating the hooks in git, I could finally add the data directory and all its sub directories back to git.  And this worked.  My code can be seen online at github and my README.md displays as it should.  
 
-Doing this in a new directory, while in my new directory, I had to add the .gitattributes again, so it looked like this:
+**Adding files to git lfs**
+
+Git tracks the remote git lfs files using a file called .gitattributes.  There are lines in there that are pointers to the files stored by git lfs.  The sequence of commands looks like this:
 ```
 git lfs track "the_new_big_data_file"
 git add .gitattributes
@@ -25,10 +28,13 @@ git add the_new_big_data_file
 git commit -a -m "adding a new data file to a new directory"
 git push origin the_branch_I'm_in
 ```
+That .gitattributes file needs to be updated and tracked properly for git lfs add/delete/push etc. operations.
 
-Now again I want to remove just one file.  Here is the sequence that I did that finally, in the end, worked (the prune command was ineffective):
+**Removing just one file**  
+
+Here is the sequence that I did that finally, in the end, worked (the prune command was ineffective):
 * delete the line containing the file from the .gitattributes file in the same directory as the target file
-* use tortoise git to delete the file - fully, e.g. from git tracking
+* use tortoise git to delete the file - fully, e.g. from git tracking.  You could also do this from the command line or pycharm, just make sure you delete from git and from your machine.
 
 Then this sequence worked:
 ```
@@ -59,6 +65,8 @@ remote: Resolving deltas: 100% (3/3), completed with 3 local objects.
 To https://github.com/mmartini-usgs/ADCPy
    d6dbd4e..6b090be  add-tests -> add-tests
 ```
+
+All the fiddling above I did with a file that was ~700MB.  And moving that up to github and around cause me to cross the "free" threshold.  I got a notice that I had to buy a "datapack", which, for $60 gets you 600 GB/year data transfer and 50 GB of storage.  Data usage is tracked under settings->billing.  So I made a smaller data (10MB) file for testing and will see, going forward, how much data usage that generates as I work with the package.
 
 Some handy commands to remember:
 - `git lfs ls-files` to list the files being tracked
