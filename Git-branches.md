@@ -487,6 +487,19 @@ Automatic merge failed; fix conflicts and then commit the result.
 ```
 In this case the remote has diverged significantly from my fork.  I could delete this version and create a new fork.  However, there were only two files involved, so I simply accepted "their" version, committed the result and pushed my local master branch to origin (my fork).
 
+### Forks
+So I have a fork of another package.  I want to use either the original package or the fork, depending on what I'm doing.  The fork has a different directory name, package_fork, on my local drive.  I handle this in my python scripts this way:
+```
+# to work with the fork, explicitly reference it on my local machine
+import sys
+sys.path.append('e:\\python\\package_fork\\')
+import package
+# or use the installed package original, do as usual
+import package
+```
+And what about git?  When in the package_fork directory, and trying to push, origin isn't recognized, because on github, the package's name does not have "_fork" added to it.  So we can be explicit, and instead of "origin" we can use the fork's URL:  `git push https://github.com/mmartini-usgs/package.git the_branch_name`
+Or we can set origin to be something - I haven't tested that with the fork yet.
+
 Found this little factoid:
 `git fetch upstream && git diff remotes/upstream/master master > changes.diff`
 here: https://gist.github.com/steren/1538982
