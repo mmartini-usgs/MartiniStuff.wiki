@@ -514,3 +514,4 @@ References:
 * updating a feature branch https://gist.github.com/santisbon/a1a60db1fb8eecd1beeacd986ae5d3ca
 * https://stackoverflow.com/questions/5330145/when-to-delete-branches-in-git
 * updating a fork right on github using pull requests https://rick.cogley.info/post/update-your-forked-repository-directly-on-github/
+* And for when you say oh ----!: https://ohshitgit.com/
