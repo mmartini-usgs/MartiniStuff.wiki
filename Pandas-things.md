@@ -6,7 +6,7 @@ Using a numerical index to set or get a value in a row in a DataFrame:<br>
 `dataframe.iloc[row_number, dataframe.columns.get_loc('the_column_name')] = new_value`
 <br> or <br> 
 `value = dataframe.iloc[row_number, dataframe.columns.get_loc('the_column_name')]`
-<br> unpacking it:   `dataframe.columns.get_loc('the_column_name')` returns the column count for the location of the column `the_column_name`, and the iloc simply wants the row, column location to look up.   Note that there is no analogous methodology 'dataframe.rows.get_loc'!
+<br> unpacking it:   `dataframe.columns.get_loc('the_column_name')` returns the column count for the location of the column `the_column_name`, and the iloc simply wants the row, column location to look up.   Note that there is no analogous methodology 'dataframe.rows.get_loc'!  You have to use an index.
 
 ### referencing items in the DataFrame using an index
 The brillian thing about Pandas is that an index can be - anything!
