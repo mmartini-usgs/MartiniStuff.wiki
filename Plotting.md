@@ -12,3 +12,8 @@ lines.append(axes.plot(t[2],ds[2]['wh_4061'][:],color='r',label=lbls[2]))
 #axes.set_title('T_28')
 axes.legend(loc='best')
 ```
+the setup might also be
+```
+fig = plt.figure(figsize=(15,5))
+ax = fig.add_subplot()
+```
