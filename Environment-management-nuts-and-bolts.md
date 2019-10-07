@@ -1,3 +1,4 @@
+### conda + pip
 When you install the IOOS environment from the environment.yml file, it take the packages listed in that file and gets them from conda's pre-tested library of sources.  But what if you have a local package you want to add to your environment, like stglib?  First, you need to have pip installed, which is probably not listed as part of conda, since conda does it's own installation.  You need to clone the package from github, install pip, go to where the package is on your hard drive, and execute pip install your-package.  Or, you can add it to the bottom of your environment.yml file like this:
 
 ```
@@ -72,6 +73,9 @@ $ echo "yay!"
 $ which python
 /usr/local/bin/python
 ```
+### the environment I couldn't remove
+So I created an environment called MMfavs.  Then I created one called mmfavs.  At some point I removed one - or the other - or I deleted the directory of one of them - or I botched a `conda env remove`.  The end result was a `conda env list` which listed MMfavs and mmfavs but only MMfavs existed in C:\Users\mmartini\AppData\Local\Continuum\miniconda3\envs.  Now what?  The answer was to remove the line for mmfavs in C:\Users\mmartini\.conda\environments.txt
+
 ### Other factoids
 Conda configuration is a file called .condarc, the location of which can be found with `conda config --help`
 
