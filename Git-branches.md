@@ -488,9 +488,12 @@ Automatic merge failed; fix conflicts and then commit the result.
 In this case the remote has diverged significantly from my fork.  I could delete this version and create a new fork.  However, there were only two files involved, so I simply accepted "their" version, committed the result and pushed my local master branch to origin (my fork).
 
 ### Forks
-So I have a fork of another package.  I want to use either the original package if I'm doing my regular work, or the fork, if I'm adding new things and testing them out.  I need both to make comparisons and vet what I'm developing.  The fork has a different directory name, package_fork, on my local drive.  I handle this in my python scripts this way:
+So I have a fork of another package.  I want to use either the original package if I'm doing my regular work, or the fork, if I'm adding new things and testing them out.  I need both to make comparisons and vet what I'm developing.  The fork has a different directory name, package_fork, on my local drive like so:
 ```
-# to work with the fork, explicitly reference it on my local machine
+git clone https://github.com/mmartini-usgs/stglib.git stglib_forkgit clone https://github.com/mmartini-usgs/stglib.git stglib_fork
+```
+To work with the fork, explicitly reference it on my local machine
+```
 import sys
 sys.path.append('e:\\python\\package_fork\\')
 import package
