@@ -1,4 +1,5 @@
 
+Specify the directory to be in (or the top-level):  `jupyter-notebook --notebook-dir 'the_path'`
 
 Some helpful `magics` to remember:
 
