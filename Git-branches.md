@@ -508,6 +508,7 @@ Found this little factoid:
 here: https://gist.github.com/steren/1538982
 
 References:
+* Project contributions:  https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project
 * http://xarray.pydata.org/en/stable/contributing.html#creating-a-branch
 * https://nvie.com/posts/a-successful-git-branching-model/
 * https://stackoverflow.com/questions/9529497/what-is-origin-in-git
