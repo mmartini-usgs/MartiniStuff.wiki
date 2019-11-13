@@ -519,3 +519,4 @@ References:
 * https://stackoverflow.com/questions/5330145/when-to-delete-branches-in-git
 * updating a fork right on github using pull requests https://rick.cogley.info/post/update-your-forked-repository-directly-on-github/
 * And for when you say oh ----!: https://ohshitgit.com/
+* Setting the editor for git:  https://help.github.com/en/github/using-git/associating-text-editors-with-git
