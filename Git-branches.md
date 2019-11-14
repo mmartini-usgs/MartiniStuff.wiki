@@ -507,6 +507,15 @@ Found this little factoid:
 `git fetch upstream && git diff remotes/upstream/master master > changes.diff`
 here: https://gist.github.com/steren/1538982
 
+### Squashing commits
+I have not had a lot of luck with this yet.  So far in my working, I have ended up with many commits and pushed to github in order to make sure things work with Travis.  Here are a couple of hints on how it might go that I have learned so far:  
+You can `git rebase -i HEAD~4` or 'git rebase -i xxxxxxxxxxxxxxxxxxxx` where the second case includes the SHA of the commit to go back to.  These links give more information:
+* https://github.com/todotxt/todo.txt-android/wiki/Squash-All-Commits-Related-to-a-Single-Issue-into-a-Single-Commit
+* https://github.com/wprig/wprig/wiki/How-to-squash-commits
+* https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-request-merges
+* https://github.blog/2016-04-01-squash-your-commits/
+My takeaway is that the squash only works if you don't have too many commits, and it is best done once all features are merged into the master branch.  The squash can also be done by the repo manager when merging.
+
 References:
 * Project contributions:  https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project
 * http://xarray.pydata.org/en/stable/contributing.html#creating-a-branch
