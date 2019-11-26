@@ -200,7 +200,7 @@ git clone stgliburl
 cd directory_of_stglib
 pip install -e . --no-deps
 ```
-Or, you can add stglib to the bottom of your environment.yml file - see environment nuts and bolts in this wiki.
+Or, you can add stglib to the bottom of your environment.yml file - see environment nuts and bolts in this wiki.  Here is the list of packages I now use:  https://github.com/mmartini-usgs/MartiniStuff/wiki/A-list-of-packages-I-use
 
 
 Things to fill in:
