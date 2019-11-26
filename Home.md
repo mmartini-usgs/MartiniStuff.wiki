@@ -1,11 +1,8 @@
-This Wiki is my blog/memory dump where I have recorded my process of learning to use python.  It is not written to be pretty, rather it includes output so that it is clear what happens when certain commands are run.  I hope it will save others time and angst on their python journey.
-
+This Wiki is my blog/memory dump/recipe where I have recorded my process of learning to use python.  It is not written to be pretty, rather it includes output so that it is clear what happens when certain commands are run.  I hope it will save others time and angst on their python journey.
 
 # Start Here to learn Python
 
 Or what Marinna learned the super hard way.  Especially if you are already an experienced programmer.  On this page is what the cool kids may forget to tell you.  You need a foundation of tools that are the environment in which you will use python, in order to learn python quickly.  Sure, you can install just any old python and massage some ASCII files, make some matplotlib plots.  We (and you) will want to do more than that - much more, once you catch the python bug.
-
-These pages then expand as a blog / recipe book I have kept as I have have learned to do things, do things that are infrequent, so I don't want to forget syntax, and little tricks or references I like.
 
 Install anaconda using this guide:
 http://ioos.github.io/notebooks_demos/other_resources/
