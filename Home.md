@@ -1,4 +1,4 @@
-This Wiki is my blog/memory dump/recipe where I have recorded my process of learning to use python.  It is not written to be pretty, rather it includes output so that it is clear what happens when certain commands are run.  I hope it will save others time and angst on their python journey.
+This Wiki is my blog/memory dump/recipe book where I have recorded my process of learning to use python.  It is not written to be pretty, rather it includes output so that it is clear what happens when certain commands are run.  I hope it will save others time and angst on their python journey.
 
 # Start Here to learn Python
 
