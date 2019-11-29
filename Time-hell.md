@@ -36,7 +36,7 @@ print(f'first time stamp in file {cft[0]}')
 print(type(cft[0])) # returns datetime.datetime
 ```
 ### Use case #3 find a timestamp in a netCDF file
-From use case #1, we have out time series time stamps in datetime.datetime objects
+From use case #1, we have out time series time stamps in datetime.datetime objects, the thing to remember here is that idx_date is a tuple of ndarrays.  That drove me nuts for a while.
 ```
 import datetime
 time_to_find = datetime.datetime.strptime(burst_date,'%Y-%m-%d %H:%M:%S')
