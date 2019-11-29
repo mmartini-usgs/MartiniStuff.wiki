@@ -26,3 +26,21 @@ wmn_t = epic_to_datetime(wmn['time'][:].values,wmn['time2'][:].values)
 print(wmn_t[0])
 print(type(wmn_t[0]))
 ```
+
+### Use case #2 Converting time strings and other time formats I commonly use (and forget, because there are so many flavors):
+``` 
+import netCDF4 as nc
+ds = nc.Dataset(datapath+infileroot,'r')
+cft = nc.num2date(ds['time'][:],ds['time'].units)
+print(f'first time stamp in file {cft[0]}')
+print(type(cft[0])) # returns datetime.datetime
+```
+### Use case #3 find a timestamp in a netCDF file
+From use case #1, we have out time series time stamps in datetime.datetime objects
+```
+import datetime
+time_to_find = datetime.datetime.strptime(burst_date,'%Y-%m-%d %H:%M:%S')
+idx_date = np.where(cft[:] >= time_to_find)
+print(f'{cft[idx_date[0][0]]} is at {idx_date[0][0]}')
+burst_number = idx_date[0][0]
+```
