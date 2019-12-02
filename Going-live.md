@@ -61,6 +61,11 @@ import stglib
 print(dir(stglib.core))
 print(stglib.core.__path__)
 ```
+The result is
+```
+['__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__path__', '__spec__', 'cmd', 'puv_lomb', 'utils', 'waves']
+['e:\\python\\stglib_fork\\stglib\\core']
+```
 
 References:
 - https://pypi.org/help/#file-name-reuse
