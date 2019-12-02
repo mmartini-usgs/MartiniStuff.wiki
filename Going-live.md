@@ -56,6 +56,10 @@ import sys
 # insert is important - my version needs to be found first, not the version on my python path
 sys.path.insert(0, r"e:\python\stglib_fork")
 import stglib
+# verifying where we are getting stglib from as 
+# a feature branch there has my new method
+print(dir(stglib.core))
+print(stglib.core.__path__)
 ```
 
 References:
