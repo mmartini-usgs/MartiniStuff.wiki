@@ -46,6 +46,18 @@ import mypackage
 * or if you are fixing to make something live and pushing it to test.pypi.org, you can install from there and even give an explicit version number `python -m pip install --index-url https://test.pypi.org/simple/ --no-deps mypackage==0.0.1`
 * finally for completeness there is the full fledged from pypi `pip install mypackage`
 
+## some little techniques in package testing and dev that I don't want to forget:
+### inter-package referencing for ease of installation and import
+Here I have stglib as an example - at the top level of the package, there is the requisite __init__.py (https://github.com/dnowacki-usgs/stglib/blob/master/stglib/__init__.py) that has a set of specific imports.  So say I wanted to add a module under the "core" part of stglib, and I'm not going to add the code to one of the existing .py files yet.  To allow it to be found by say, jupyter, I need to add that file to the line like so: `from .core import utils, cmd, waves, new_module_name`, being careful to follow the hierarchy of the directory structure of the package.  This new version of the package is on a fork on my drive, not the original (because sometimes, I want to compare computations to the original).  To be sure which version of the package I am using, I import it to jupyter like this:
+```
+import sys
+# use my local version for development
+#sys.path.append("e:\\python\\stglib_fork\\stglib")
+# insert is important - my version needs to be found first, not the version on my python path
+sys.path.insert(0, r"e:\python\stglib_fork")
+import stglib
+```
+
 References:
 - https://pypi.org/help/#file-name-reuse
 - https://stackoverflow.com/questions/52016336/how-to-upload-new-versions-of-project-to-pypi-with-twine
