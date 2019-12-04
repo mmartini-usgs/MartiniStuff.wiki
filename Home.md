@@ -43,6 +43,9 @@ or set it to whatever path is most convenient for you to start in.  I use my dat
 
 Or set your starting point each time you run jupyter notebook by: `jupyter notebook --notebook-dir=%CD%` where "%CD%" inserts your current directory, or you can specify a directory, such as `jupyter notebook --notebook-dir="e://"`
 
+I also like to set `c.NotebookApp.webbrowser_open_new = 1` to open jupyter in a new browser window
+and `c.NotebookApp.browser = 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe %s'` to force use of chrome.
+
 This is documented by our own Rich Signell in https://stackoverflow.com/questions/39252884/jupyter-notebook-starting-directory/41513268?r=SearchResults&s=1|59.4092#41513268
 
 For Jupyter you will also want these extensions:
