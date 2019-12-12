@@ -145,4 +145,6 @@ dir(xr)
 ```
 The techniques above also work in a python console or window.
 
+### Git help
+You can type help at the anaconda prompt.  Then you can also go here:  https://ohshitgit.com/ or a myriad of other places on the internet.
 
