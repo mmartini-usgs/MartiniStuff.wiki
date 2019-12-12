@@ -108,9 +108,7 @@ I took a week of focused work to listen to the videos and do the exercises.
 If, by now, you are wanting to play with USGS Coastal and Marine data using the new STGlib (https://github.com/dnowacki-usgs/stglib) the I recommend you learn more sophisticated importing:  https://realpython.com/absolute-vs-relative-python-imports/
 
 ### Debugging 
-So you have written code in Jupyter Notebooks and maybe even run something from the Anaconda prompt.  And it didn't work.  And you are using debugging techniques on the command line.  How frustrating is that?  Wish you had that nice IDE environment MATLAB provides?  Well you can (though some people never use an IDE).
-
-Time for spyder.  It's already installed in the IOOS distribution of Anaconda.  In time you might outgrow spyder and try vscode or pycharm.  So far I have found pycharm more complicated - and easier to set up with conda environments.  You need to install the community (free) edition of pycharm.  vscode is a simpler, sleeker interface, but hasn't been as easy to make work with conda.  If that improves - I'll switch to vscode.
+So you have written code in Jupyter Notebooks and maybe even run something from the Anaconda prompt.  And it didn't work.  And you are using debugging techniques on the command line.  How frustrating is that?  Wish you had that nice IDE environment MATLAB provides?  Well you can (though some people never use an IDE).  Here i am keeping track of the pros and cons of IDE's I have tried:  https://github.com/mmartini-usgs/MartiniStuff/wiki/IDEs-and-python
 
 There.  Those are the basic tools.  Now go play... 
 
