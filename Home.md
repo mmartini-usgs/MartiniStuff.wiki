@@ -11,7 +11,7 @@ But don't start learning python yet!! First, learn about environments.
 
 ## Environments in Python 
 
-We like this: [https://medium.freecodecamp.org/why-you-need-python-environments-and-how-to-manage-them-with-conda-85f155f4353c].  
+We like this: https://medium.freecodecamp.org/why-you-need-python-environments-and-how-to-manage-them-with-conda-85f155f4353c.  
 
 You'll need to know how to make new ones, delete old ones and update them.
 How to use pip (yes, pip, sometimes it will be pip and not conda) to install something cool in a new environment and if it doesn't work out, get rid of the corrupted environment.  How to make a .yml file of your best working environment so you can recreate it later if all goes to H in a hand basket.  Because it will.
@@ -27,7 +27,7 @@ Next, learn the ins and outs of Jupyter-Notebook.
 ## Jupyter Notebook 
 
 Jupyter should be installed as part of your Anaconda installation you did in the first part of this page.
-Here is the documentation.  There are some handy capabilities for beginners, such as "tab complete" which will list all the methods of an object (myobject.<tab>) and "shift tab" to get documentation on a method (myobject.themethod(<shift-tab> )
+Here is the documentation.  There are some handy capabilities for beginners, such as "tab complete" which will list all the methods of an object (myobject.<tab>) and "shift tab" to get documentation on a method (myobject.themethod(<shift-tab> ))
 
 https://jupyter-notebook.readthedocs.io/en/stable/
 
@@ -67,7 +67,7 @@ In a nutshell, don't use it.  My attempts to use its shiny Windows interface has
 
 You are still not ready for python!
 
-Now, you have a chicken and egg problem.  You need git on your local machine to interact with github, and you need github to have something with which to use git.  So just do the next two steps together.
+Now, you have a chicken and egg problem.  You need git on your local machine to interact with github, and you need github to have something with which to use git.  
 
 ## Git 
 
@@ -108,10 +108,9 @@ I took a week of focused work to listen to the videos and do the exercises.
 If, by now, you are wanting to play with USGS Coastal and Marine data using the new STGlib (https://github.com/dnowacki-usgs/stglib) the I recommend you learn more sophisticated importing:  https://realpython.com/absolute-vs-relative-python-imports/
 
 ### Debugging 
-So you have written code in Jupyter Notebooks and maybe even run something from the Anaconda prompt.  And it didn't work.  And you are using debugging techniques on the command line.  How frustrating is that?  Wish you had that nice IDE environment MATLAB provides?  Well you can.
+So you have written code in Jupyter Notebooks and maybe even run something from the Anaconda prompt.  And it didn't work.  And you are using debugging techniques on the command line.  How frustrating is that?  Wish you had that nice IDE environment MATLAB provides?  Well you can (though some people never use an IDE).
 
-Time for spyder.  It's already installed in the IOOS distribution of Anaconda.
-
+Time for spyder.  It's already installed in the IOOS distribution of Anaconda.  In time you might outgrow spyder and try vscode or pycharm.  So far I have found pycharm more complicated - and easier to set up with conda environments.  You need to install the community (free) edition of pycharm.  vscode is a simpler, sleeker interface, but hasn't been as easy to make work with conda.  If that improves - I'll switch to vscode.
 
 There.  Those are the basic tools.  Now go play... 
 
@@ -165,7 +164,7 @@ see the difference?
 
 ## xarray 
 
-Xarray is powerful.  It can average 3 million samples of data in less than 3 minutes without iteration.  It expects well mannered data though.  This is where I have had trouble.  Take the time to understand python before you prepare data for it.  Most of the online tutorials are using data that is already clean and well mannered, so if you are using raw data you are preparing from scratch, you need to be patient.  Some good tutorials are:
+Xarray is powerful.  It can average 3 million samples of data in less than 3 minutes without iteration.  It expects well mannered data though.  This is where I have had trouble.  Take the time to understand python and netcdf data files before you prepare data for it.  Most of the online tutorials are using data that is already clean and well mannered, so if you are using raw data you are preparing from scratch, you need to be patient.  Some good tutorials are:
 * https://ueapy.github.io/introduction-to-xarray.html
 * http://pure.iiasa.ac.at/id/eprint/14952/1/xarray-tutorial-egu2017-answers.pdf
 * https://rabernat.github.io/research_computing/xarray.html
@@ -178,18 +177,15 @@ If you are coming out of MATLAB, C or some other language, be ready to try and f
 Some examples:
 
 ### scanf 
-
 If you have programmed in some other language that has a scan-something to go with print-something, don't extrapolate this to python.  There's no scanf in python.  There are clever ways to do what scanf does, and no one got around to writing a scanf.  In fact, format strings are only a recent addition to python.  You do not want to know how much time I spent looking for a scanf method in python that does not exist.  So just let that one go.
 
 ### inheritance 
-
 Python is object oriented.  That does not mean that if something is said to inherit from a parent class that it will inherit all the methods from that class.  Once again with python - do not assume.
 
 ### scope 
 This is a cool thing - get a dictionary of what is local and global in scope by using global() and local() and watch out, I have had an occasion where something out of a method's scope - was altered by the method, simply by how I defined the function.
 
 ### packages not part of anaconda 
-
 Such as stglib.  Here you will have to install pip and use it to add stglib to an activated environment.  Ideally, you will cone your shiny, new and perfect IOOS environment before doing this.  The process goes something like this, warning - my syntax is not exact:
 ```
 conda create --name myIOOS --clone IOOS
@@ -201,12 +197,6 @@ cd directory_of_stglib
 pip install -e . --no-deps
 ```
 Or, you can add stglib to the bottom of your environment.yml file - see environment nuts and bolts in this wiki.  Here is the list of packages I now use:  https://github.com/mmartini-usgs/MartiniStuff/wiki/A-list-of-packages-I-use
-
-
-Things to fill in:
-* examples of list comprehensions
-* packages
-* visualizations
 
 back to Python Topic page https://cmgsoft.repositoryhosting.com/trac/cmgsoft_m-cmg/wiki/python_topics
 
