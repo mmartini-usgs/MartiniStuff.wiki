@@ -103,6 +103,7 @@ Finally -- python!
 
 Even though I had been to some boot camps and read some books, I found this course worth the time:  https://www.udemy.com/complete-python-bootcamp/learn/v4/overview
 I took a week of focused work to listen to the videos and do the exercises.
+As of summer of 2019, the python community is moving on to python 3, many packages are abandoning python 2.
 
 ### Importing 
 If, by now, you are wanting to play with USGS Coastal and Marine data using the new STGlib (https://github.com/dnowacki-usgs/stglib) the I recommend you learn more sophisticated importing:  https://realpython.com/absolute-vs-relative-python-imports/
