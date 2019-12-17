@@ -15,7 +15,7 @@ matdata = loadmat(lombmatfile)
 
 def matlab2datetime(matlab_datenum):
     day = datetime.fromordinal(int(matlab_datenum))
-    dayfrac = timedelta(days=matlab_datenum%1)
+    dayfrac = timedelta(days=matlab_datenum%1) - timedelta(days=366)
     return day + dayfrac
 
 # my data is arranged in MATLAB as several time series within the struct Lomb, that
