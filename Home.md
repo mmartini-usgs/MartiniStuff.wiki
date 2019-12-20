@@ -105,6 +105,11 @@ Even though I had been to some boot camps and read some books, I found this cour
 I took a week of focused work to listen to the videos and do the exercises.
 As of summer of 2019, the python community is moving on to python 3, many packages are abandoning python 2.
 
+### References and learning tools I have liked and think stand the test of time:
+* As I worked with python early on, I found https://realpython.com to be very helpful.  
+* I still keep a copy of the Python Pocket Reference by Mark Lutz handy.
+* listen to the Talk Python to Me podcast, it has many gems:  https://talkpython.fm/home
+
 ### Importing 
 If, by now, you are wanting to play with USGS Coastal and Marine data using the new STGlib (https://github.com/dnowacki-usgs/stglib) the I recommend you learn more sophisticated importing:  https://realpython.com/absolute-vs-relative-python-imports/
 
