@@ -490,7 +490,9 @@ In this case the remote has diverged significantly from my fork.  I could delete
 ### Forks
 So I have a fork of another package.  I want to use either the original package if I'm doing my regular work, or the fork, if I'm adding new things and testing them out.  I need both to make comparisons and vet what I'm developing.  The fork has a different directory name, package_fork, on my local drive like so:
 ```
-git clone https://github.com/mmartini-usgs/stglib.git stglib_forkgit
+# the addition of --branch branch_name lets me bring down the branch I'm doing development on, 
+# otherwise, if the branch is not specified, it will be the master branch
+git clone https://github.com/mmartini-usgs/stglib.git stglib_fork --branch branch_name
 ```
 To work with the fork, explicitly reference it on my local machine
 ```
