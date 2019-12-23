@@ -183,6 +183,21 @@ Some examples:
 ### scanf 
 If you have programmed in some other language that has a scan-something to go with print-something, don't extrapolate this to python.  There's no scanf in python.  There are clever ways to do what scanf does, and no one got around to writing a scanf.  In fact, format strings are only a recent addition to python.  You do not want to know how much time I spent looking for a scanf method in python that does not exist.  So just let that one go.
 
+### f-strings
+These are how one formats one's output.  Such as:
+```
+the_float = 4.323
+the_int = 6
+the_str = 'str'
+# this gives you precise format control and is like other languages
+print('this number is a float %4.2f and this is an int %2d and a string %s' % (the_float, the_int, the_str))
+print(f'this number is a float {the_float} and this is an int {the_int} and a string {the_str}')
+# the above is very nice, until you have a netCDF file variable like ds['time'] 
+# and the quotes are an issue within the {}, so then try
+print('this number is a float {} and this is an int {} and a string {}'.format(the_float, the_int, the_str))
+```
+The canonical page is here:  https://www.python.org/dev/peps/pep-0498/
+
 ### inheritance 
 Python is object oriented.  That does not mean that if something is said to inherit from a parent class that it will inherit all the methods from that class.  Once again with python - do not assume.
 
