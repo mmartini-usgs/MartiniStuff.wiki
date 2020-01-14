@@ -35,7 +35,12 @@ cft = nc.num2date(ds['time'][:],ds['time'].units)
 print(f'first time stamp in file {cft[0]}')
 print(type(cft[0])) # returns datetime.datetime
 ```
-### Use case #3 find a timestamp in a netCDF file
+### Use case #3, convert to datetime from a string
+This is done all the time and there's information all over the internet about it.  
+`datetime.datetime.strptime(burst_date,'%Y-%m-%d %H:%M:%S')`
+The make up of the format string, and all the specifications, though, are not so easy to find. Here is one place that has a good listing:  https://www.tutorialspoint.com/python/time_strptime.htm
+
+### Use case #4 find a timestamp in a netCDF file
 From use case #1, we have out time series time stamps in datetime.datetime objects, the thing to remember here is that idx_date is a tuple of ndarrays.  That drove me nuts for a while.
 ```
 import datetime
