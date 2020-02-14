@@ -111,3 +111,21 @@ dsnew = apply_fill_values(ds, fills)
 before calling ds.to_netcdf
 
 <br> Much of this is thanks to Ellyn's reviews
+
+### Merging datasets
+Inherited from Pandas, merging is very handy.  Given a list of xarray datasets, with similarly defined time and variables, this is all the code you need to knit them together `one_ds = xarray.merge(ds_list)`.  Where the output is intended to be netCDF and CF with global attributes though, those attributes are not brought along to the final dataset.  So instead:
+```
+global_attributes = {'attr1': info1, 'attr2': info2}
+ds_list = []
+
+for ds in list_of_datasets:
+    ds.attrs = global_attributes
+    ds_list.append(ds)
+
+all_ds = xarray.merge(ds_list)
+all_ds.attrs = global_attributes
+all_ds.to_netcdf(output_file)
+```
+    
+
+
