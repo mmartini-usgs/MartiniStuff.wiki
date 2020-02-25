@@ -196,7 +196,8 @@ print(f'this number is a float {the_float} and this is an int {the_int} and a st
 # and the quotes are an issue within the {}, so then try
 print('this number is a float {} and this is an int {} and a string {}'.format(the_float, the_int, the_str))
 ```
-The canonical page is here:  https://www.python.org/dev/peps/pep-0498/
+The canonical page is here:  https://www.python.org/dev/peps/pep-0498/ <br>
+And a the comprehensive, python 3 doc on string formatting is here:  https://docs.python.org/3/library/string.html
 
 ### inheritance 
 Python is object oriented.  That does not mean that if something is said to inherit from a parent class that it will inherit all the methods from that class.  Once again with python - do not assume.
