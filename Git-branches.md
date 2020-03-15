@@ -397,7 +397,20 @@ To https://github.com/mmartini-usgs/ADCPy
 
 ### Deleting a branch you are finished with
 
-Finally done putting together the very first version of my package and getting it live on Pypi, we are now done with the package-prep branch, we have made a dev branch for changes going forward.  First I `git diff master package-prep` to make sure I haven't forgotten anything.  THen I delete it locally `git branch -d package-prep` and on github with `git push origin --delete package-prep`
+Finally done putting together the very first version of my package and getting it live on Pypi, we are now done with the package-prep branch, we have made a dev branch for changes going forward.  First I `git diff master package-prep` to make sure I haven't forgotten anything.  Then I delete it locally `git branch -d package-prep` and on github with `git push origin --delete package-prep`
+
+### Deleting a feature branch you are not finished with
+
+So in this case, I was trying some new things out in a feature branch, I don't like where it is going and I want to abandon the effort.  In this case also, checking out some other branch was a problem, because too many changes were being overwritten.  So I had to:
+```
+# force a checkout to another branch, and allow changes to be lost (--force), or saved (--detach)
+git checkout master --force 
+# remove the branch locally
+git branch -d demo2
+# remove the branch remotely (on github) as well, as I had already pushed changes there
+git push origin --delete demo2
+```
+This is why it is better to make small changes at a time, and sometimes, larger efforts can't be helped.
 
 ## syncing with a upstream master
 So this is the case where you have forked a repo, and are working with it, and want to update your fork with changes from the original repo.  Everything up to now was referenced to only one remote repo, called origin.  This is your repo.  We will now add another remote repo we can work with, the one you forked from, and that will be called upstream.
