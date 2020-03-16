@@ -36,6 +36,9 @@ Then ran `sphinx-apidoc -f -o source ..` to generate the .rst file structure
 
 And have discovered that the way my module is structured is a problem here in the docs as well as how things are loaded.  I will indeed need to restructure it.
 
+### speaking of markdown
+How many different kinds of markdown are there, anyway?  Just choosing the right markdown for this wiki was a chore,and I am still not sure.  Here is a Swiss army knife for markdown:  https://pandoc.org/
+
 References
 * Sphinx markdown https://pythonhosted.org/an_example_pypi_project/sphinx.html
 * http://docutils.sourceforge.net/docs/user/rst/quickref.html
