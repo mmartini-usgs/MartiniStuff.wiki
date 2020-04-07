@@ -84,6 +84,7 @@ dependencies:
   - sympy
   - thredds_crawler
   - tqdm
+  - twine
   - utide
   - windrose
   - xarray
