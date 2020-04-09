@@ -17,3 +17,11 @@ the setup might also be
 fig = plt.figure(figsize=(15,5))
 ax = fig.add_subplot()
 ```
+Another variant is
+```
+fig, ax = plt.subplots(figsize=(15,2))
+ax.plot(ds['time'][burst_number,:],ds[var][burst_number,:])
+ax.set(xlabel='sec')
+ax.set(ylabel=ds[var].units)
+ax.set(title=f'burst {burst_number} on {cft[burst_number]} in {infileroot[1:]}')
+```
