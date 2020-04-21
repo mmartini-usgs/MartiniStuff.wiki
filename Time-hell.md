@@ -49,3 +49,6 @@ idx_date = np.where(cft[:] >= time_to_find)
 print(f'{cft[idx_date[0][0]]} is at {idx_date[0][0]}')
 burst_number = idx_date[0][0]
 ```
+
+### References: ###
+- Some data manipulation examples from netCDF4:  https://www.programcreek.com/python/example/89490/netCDF4.date2num
