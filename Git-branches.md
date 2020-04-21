@@ -511,6 +511,7 @@ To work with the fork, explicitly reference it on my local machine
 ```
 import sys
 sys.path.append('e:\\python\\package_fork\\')
+# to insure the above path is seen first, use sys.path.insert(0,'e:\\python\\package_fork\\')
 import package
 # or use the installed package original, do as usual
 import package
