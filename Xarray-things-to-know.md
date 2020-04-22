@@ -18,12 +18,19 @@ ds[variable_name].attrs
  'minimum': -0.1480769497046861,
  'maximum': 3.4245977711663933}
 
+# and as a dict can access individual elements by
+ds[variable_name].encoding['serial_number']
+
 ds[variable_name].encoding
 # returns
 {'source': 'D:\\data\\NRPP\\CACO\\1123\\1123D\\Dwave_55025\\1123Ddwb-calCF.nc',
  'original_shape': (2931, 4096),
  'dtype': dtype('float32'),
  '_FillValue': 1e+35}
+
+# and as a dict can access individual elements by
+ds[variable_name].encoding['_FillValue']
+
 ```
 
 ### decoding CF time
