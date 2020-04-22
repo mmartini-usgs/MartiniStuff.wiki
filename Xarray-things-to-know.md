@@ -1,5 +1,9 @@
 Here I collect some of the idiosyncrasies to know about using xarray
 
+xarray inherits **a lot** of methods from Pandas.  But not everything!  This little fact constantly trips me up.  However, if you can't find information in the xarray documentation, try the Pandas docs (https://pandas.pydata.org/docs/index.html).
+
+`ds.P_1ac` is the same as `ds['P_1ac']` and the latter is more useful as it avoids hard coding of variable names.
+
 The syntax varies between the netCDF4, xarray and other packages: (`nc['varname'][:] != ds.val.values` and don't forget it!)
 
 ### nuances of finding information for a variable
