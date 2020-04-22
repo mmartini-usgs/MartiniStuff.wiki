@@ -2,6 +2,30 @@ Here I collect some of the idiosyncrasies to know about using xarray
 
 The syntax varies between the netCDF4, xarray and other packages: (`nc['varname'][:] != ds.val.values` and don't forget it!)
 
+### nuances of finding information for a variable
+For instance, `_FillValue`, which is not an attribute, it is part of the encoding.  For example:
+```
+ds[variable_name].attrs
+# returns
+{'long_name': 'Corrected pressure',
+ 'units': 'dbar',
+ 'epic_code': 1,
+ 'height_depth_units': 'm',
+ 'initial_instrument_height': 0.42,
+ 'serial_number': '55025',
+ 'name': 'Pac',
+ 'note': 'Corrected for variations in atmospheric pressure using data from nearby met station (F0901 and D9542).',
+ 'minimum': -0.1480769497046861,
+ 'maximum': 3.4245977711663933}
+
+ds[variable_name].encoding
+# returns
+{'source': 'D:\\data\\NRPP\\CACO\\1123\\1123D\\Dwave_55025\\1123Ddwb-calCF.nc',
+ 'original_shape': (2931, 4096),
+ 'dtype': dtype('float32'),
+ '_FillValue': 1e+35}
+```
+
 ### decoding CF time
 We are in the future moving to CF conventions, and thus, CF time.  Beware that to decode CF time correctly when opening a netCDF file with xarray, you must use use_cftime.  Recommended is this if both time types are present in the file:
 ```
