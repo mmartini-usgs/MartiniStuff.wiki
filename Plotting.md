@@ -43,6 +43,5 @@ plt.show()
 ```
 Saving these files is done by:
 ```
-# note that we use fig as the figure object, not plt, which was shown in an example
 fig.savefig('fig11_hffanimage.eps', format='eps')
 ```
