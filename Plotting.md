@@ -25,3 +25,24 @@ ax.set(xlabel='sec')
 ax.set(ylabel=ds[var].units)
 ax.set(title=f'burst {burst_number} on {cft[burst_number]} in {infileroot[1:]}')
 ```
+A pcolor variant is this, a sonar image from a processed sonar file
+```
+img = ds['sonar_image'][19,0,:,:]
+x = ds['x'][:]
+y = ds['y'][:]
+
+fig, ax = plt.subplots(1,1,figsize=(5,5))
+
+c = ax.pcolormesh(x,y,img, cmap='gray')
+ax.set_title(f'Imagenex 881a HF Sonar Image {t[idx[0]]:%Y-%m-%d}')
+ax.set_xlabel('meters')
+ax.set_ylabel('meters')
+ax.axis('equal')
+
+plt.show()
+```
+Saving these files is done by:
+```
+# note that we use fig as the figure object, not plt, which was shown in an example
+fig.savefig('fig11_hffanimage.eps', format='eps')
+```
