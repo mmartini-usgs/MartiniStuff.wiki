@@ -43,5 +43,24 @@ plt.show()
 ```
 Saving these files is done by:
 ```
+import matplotlib
+matplotlib.rcParams['pdf.fonttype'] = 42
+import matplotlib.pyplot as plt
+# make your plot here
 fig.savefig('fig11_hffanimage.eps', format='eps')
+```
+And note that saving to pdf has given me better results.
+
+#### Making your line plots line up with meshplots that have colorbars
+```
+# This is to control the width of the plots so the time axis lines up
+fig = plt.figure(constrained_layout=True,figsize=(15,10))
+gs = fig.add_gridspec(2,6)
+
+ax0 = fig.add_subplot(gs[0,:-1])
+ax0.plot(np.sin(range(100)))
+
+ax1 = fig.add_subplot(gs[1,:-1])
+c1 = ax1.pcolormesh(np.random.random((20, 20)))
+fig.colorbar(c1, ax=ax1)
 ```
