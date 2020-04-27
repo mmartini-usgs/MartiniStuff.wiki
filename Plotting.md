@@ -52,6 +52,7 @@ fig.savefig('fig11_hffanimage.eps', format='eps')
 And note that saving to pdf has given me better results.
 
 #### Making your line plots line up with meshplots that have colorbars
+Here as a gist:  https://gist.github.com/11333a3bf0578a2599748917e2949d06
 ```
 # This is to control the width of the plots so the time axis lines up
 fig = plt.figure(constrained_layout=True,figsize=(15,10))
