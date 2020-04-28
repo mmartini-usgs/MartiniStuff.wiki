@@ -49,6 +49,12 @@ idx_date = np.where(cft[:] >= time_to_find)
 print(f'{cft[idx_date[0][0]]} is at {idx_date[0][0]}')
 burst_number = idx_date[0][0]
 ```
+### Use case #5:  matplotlib and CFtimes
+This was a recent run-around on pangeo and my laptop.  Open a very simple netCDF file as follows: `ds = xr.open_dataset(ncfile.open(), decode_cf=True, use_cftime=True)` and try to plot with matplot lib and get `float argument must be a string or a number, not 'cftime._cftime.DatetimeProlepticGregorian'` error.  
+
+Full code is in this gist: https://nbviewer.jupyter.org/gist/rsignell-usgs/dc4dc10a7a0ef0dcb911c19c04a7bffd.  
+
+It seemed to all come down to a difference of version of libnetcdf, laptop is 4.6.2, pangeo is 4.7.4 and/or the fact that nc-time-axis is required in the later version of libnetcdf.  Installing nc-time-axis in my pangeo setup fixed the problem.
 
 ### References: ###
 - Some data manipulation examples from netCDF4:  https://www.programcreek.com/python/example/89490/netCDF4.date2num
