@@ -1,3 +1,5 @@
+Matplotlib API for axes:  https://matplotlib.org/api/axes_api.html
+
 Here is my current favorite matplotlib plot setup, a code fragment reminder for now:
 ```
 lines = []
