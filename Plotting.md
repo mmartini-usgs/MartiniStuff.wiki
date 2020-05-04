@@ -67,3 +67,22 @@ ax1 = fig.add_subplot(gs[1,:-1])
 c1 = ax1.pcolormesh(np.random.random((20, 20)))
 fig.colorbar(c1, ax=ax1)
 ```
+
+### Bokeh, Holoviews and hvplot
+I am slowly groking these.  The confusing in my mind is what gets inherited from where, what is the calling syntax, and which is the best object to use (line, Curve, etc.) for what features and annotations you need.  For instance, the basic comparison plot for several sites in a deployment.  I wanted a two line title.  Some great help on this is found at:  https://stackoverflow.com/questions/61417484/how-can-i-achieve-a-multiline-title-for-a-holoviews-plot/61460917#61460917
+```
+import numpy as np
+import holoviews as hv
+import bokeh.io
+import bokeh.models
+from bokeh.models import Title
+hv.extension('bokeh')
+
+points = [(0.1*i, np.sin(0.1*i)) for i in range(100)]
+
+hv_curve = hv.Curve(points)
+bk_curve = hv.render(hv_curve)
+bk_curve.add_layout(Title(text="Sub-Title", text_font_style="italic"), 'above')
+bk_curve.add_layout(Title(text="Title", text_font_size="16pt", text_font_style="bold"), 'above')
+bokeh.io.show(bk_curve)
+```
