@@ -11,3 +11,6 @@ Before you can use python-gist, you need a file called .gist (file, not a direct
 token: your github access token here
 editor: path to a text editor on your machine, and this line must exist
 ```
+
+### Gists not rendering?
+This will do it for you: https://nbviewer.jupyter.org/
