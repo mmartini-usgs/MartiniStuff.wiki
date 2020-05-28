@@ -6,6 +6,10 @@ xarray inherits **a lot** of methods from Pandas.  But not everything!  This lit
 
 The syntax varies between the netCDF4, xarray and other packages: (`nc['varname'][:] != ds.val.values` and don't forget it!)
 
+### time
+Xarray is happiest when time is expressed in one dimension as CF time.  What we (USGS) are going to do with our burst data (shaped as [time, sample]) in xarray will be a work in progress.  CF time has some idiosyncrasies.  It is best expressed as an integer.  You don't want it rounding down a float or you will be seeing gaps and shifts in time (that drove me crazy and this explains why).  So use the time unit that expresses the smallest increment of time the data.  1 Hz sampling?  That's seconds.  Don't use fractions of julian days or hours, etc.  Days are a particular problem.   Which calendar and start date are you referring to in days?  So, seconds, milliseconds and smaller are safe bets, minutes, only if your time interval is in whole minutes.  Sure, those can run up to big numbers, so use long integers to define your time variables.
+See also:  https://github.com/mmartini-usgs/MartiniStuff/wiki/Time-hell
+
 ### nuances of finding information for a variable
 For instance, `_FillValue`, which is not an attribute, it is part of the encoding.  For example:
 ```
