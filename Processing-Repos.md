@@ -11,3 +11,4 @@ git remote add origin https://github.com/mmartini-usgs/CACO.git
 git push -u origin master
 ```
 2. Start adding your code files and other small ancillary files.  *Do not add data*, they are too large.
+3. You might be able to add *some* data, such as a csv file, if it is under 500 mb.  Or something that git lfs can handle.  Options are limited.  You are best using ftp.
