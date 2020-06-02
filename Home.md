@@ -116,7 +116,7 @@ If, by now, you are wanting to play with USGS Coastal and Marine data using the 
 ### Debugging 
 So you have written code in Jupyter Notebooks and maybe even run something from the Anaconda prompt.  And it didn't work.  And you are using debugging techniques on the command line.  How frustrating is that?  Wish you had that nice IDE environment MATLAB provides?  Well you can (though some people never use an IDE).  Here i am keeping track of the pros and cons of IDE's I have tried:  https://github.com/mmartini-usgs/MartiniStuff/wiki/IDEs-and-python
 
-There.  Those are the basic tools.  Now go play... 
+There.  Those are the basic tools.  Now before you get all excited with this shiny new tool, read this:  https://www.fastcompany.com/28121/they-write-right-stuff and then go play... 
 
 ## Miniconda Maintenance 
 
