@@ -165,6 +165,10 @@ all_ds = xarray.merge(ds_list)
 all_ds.attrs = global_attributes
 all_ds.to_netcdf(output_file)
 ```
+
+### Chunking
+Turning on chunking enables the dask back end of xarray and causes things NOT to be loaded entirely into memory.  Be careful how you specify your chunks:
+https://stackoverflow.com/questions/46003802/indexerror-size-of-data-array-does-not-conform-to-slice/59709738#59709738
     
 
 
