@@ -1,4 +1,4 @@
-This Wiki is my blog/memory dump/recipe book where I have recorded my process of learning to use python.  It is not written to be pretty, rather it includes output so that it is clear what happens when certain commands are run.  I hope it will save others time and angst on their python journey.
+This Wiki is my blog/memory dump/recipe book where I have recorded my process of learning to use python.  It is not written to be pretty, rather it includes output so that it is clear what happens when certain commands are run.  I hope it will save others time and angst on their python journey.  As of June 7, 2020, I have transferred to NOAA National Marine Fisheries.  This Wiki has been ported there, and there my python saga continues... https://github.com/mmartini-noaa/MartiniStuff/wiki
 
 # Start Here to learn Python
 
