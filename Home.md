@@ -2,8 +2,6 @@ This Wiki is my blog/memory dump/recipe book where I have recorded my process of
 
 # Start Here to learn Python
 
-test
-
 Or what Marinna learned the super hard way.  Especially if you are already an experienced programmer.  On this page is what the cool kids may forget to tell you.  You need a foundation of tools that are the environment in which you will use python, in order to learn python quickly.  Sure, you can install just any old python and massage some ASCII files, make some matplotlib plots.  We (and you) will want to do more than that - much more, once you catch the python bug.
 
 Install anaconda using this guide:
